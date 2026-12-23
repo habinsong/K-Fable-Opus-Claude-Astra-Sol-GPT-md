@@ -13,7 +13,7 @@ HyperCLOVA X SEED 32B Think의 하드웨어 작업을 직접 측정한 자료는
 - 32B 밀집 BF16, 다운로드 약 60GB, A100 80GB 4장 또는 3장(서술 모순). 대기업·경쟁사 제한 라이선스.
 
 **하드웨어 작업에서 따로 확인할 것**
-- 데이터시트·회로도 입력의 정확도, HDL 시뮬레이션 루프, 수치·단위 환각 빈도를 같은 과제로 비교 모델과 직접 대조한다. [추정]
+- 데이터시트·회로도 입력의 정확도, HDL 시뮬레이션 루프, 수치·단위 환각 빈도를 같은 과제로 비교 모델과 직접 대조한다. [권고]
 
 ## 4. 근거와 한계
 - [Hugging Face HyperCLOVAX-SEED-Think-32B](https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-32B)

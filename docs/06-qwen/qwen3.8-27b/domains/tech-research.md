@@ -25,6 +25,6 @@
 ## 4. 근거와 한계
 - 사양·라이선스 서술·벤더 수치: [Morph: Qwen 3.8 27B](https://www.morphllm.com/qwen-3-8), [Qubrid: Qwen3.8-27B 개발자 가이드](https://www.qubrid.com/blog/qwen38-27b-api-benchmarks-pricing-and-the-complete-developer-guide), [OrcaRouter: Qwen 3.8 27B 벤치마크](https://www.orcarouter.ai/pl/blog/qwen-3-8-27b-benchmarks) (스니펫만) [부분, 충돌]
 - 라이선스 불확실성: [OrcaRouter: Qwen 3.8 27B 공개 가중치 유출](https://www.orcarouter.ai/blog/qwen-3-8-27b-huggingface) (스니펫만) [부분: 2차]
-- 독립 평가 점수: [Artificial Analysis: Qwen3.8 27B](https://artificialanalysis.ai/de/models/qwen3-8-27b), [Qwen3.8 27B (xhigh) 대 Hy3](https://artificialanalysis.ai/es/models/comparisons/qwen3-8-27b-vs-hy3) (스니펫만) [부분, 충돌]
+- 독립 평가 점수: [Artificial Analysis: Qwen3.8 27B](https://artificialanalysis.ai/de/models/qwen3-8-27b), [Qwen3.8 27B (xhigh) 대 Hy3](https://artificialanalysis.ai/es/models/comparisons/qwen3-8-27b-vs-hy3) (스니펫만) [부분, 충돌] (2026-12-23 접속 불가, 사본 없음)
 - 이전 세대 후기: [Brian Lovin HN](https://brianlovin.com/hn/47960507) (스니펫만) [부분: 개인 후기, 이전 세대]
 - 한계: 공식 모델 카드·LICENSE 본문을 읽지 못했다. 도입 전에 저장소에서 확인한다.

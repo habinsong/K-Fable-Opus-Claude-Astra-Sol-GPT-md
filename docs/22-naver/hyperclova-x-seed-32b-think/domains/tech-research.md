@@ -13,7 +13,7 @@ HyperCLOVA X SEED 32B Think의 기술 연구 작업을 직접 측정한 자료�
 - KoBalt, CLIcK, HAERAE 1.0 평가 대상이나 점수 미확인. 지식 기준 2025-05.
 
 **기술 연구 작업에서 따로 확인할 것**
-- 벤치마크 해석, 가격·사양 수치 인용 정확도, 비교 결론의 근거 제시를 같은 과제로 비교 모델과 직접 대조한다. [추정]
+- 벤치마크 해석, 가격·사양 수치 인용 정확도, 비교 결론의 근거 제시를 같은 과제로 비교 모델과 직접 대조한다. [권고]
 
 ## 4. 근거와 한계
 - [Hugging Face HyperCLOVAX-SEED-Think-32B](https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-32B)

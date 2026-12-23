@@ -12,3 +12,6 @@
 - **추론 강도는 `thinking_level`**: `LOW` / `MEDIUM`(기본) / `HIGH`. `MINIMAL`이나 `thinking_budget`을 지정하면 HTTP 400이다(`thinking_budget`은 Gemini 4에서 deprecated). 사이버 변종 `gemini-4-argon-cyber-permissive`의 기본은 `HIGH`다.
 - **함수 호출에는 thought signature를 되돌려줘야 한다.** Gemini 4와 3은 함수 호출 시 thought signature를 돌려주지 않으면 검증 오류다. 병렬 호출은 첫 함수 호출 파트에 서명이 붙고, 순차 호출은 호출마다 서명이 붙으며 모두 돌려줘야 한다. 응답의 모든 파트를 그대로 다음 턴에 넣는다.
 - 지원 도구: 함수 호출, structured outputs, 코드 실행, Google 검색·지도 grounding, URL 컨텍스트, 파일 검색, 컴퓨터 사용(프리뷰). 없는 기능으로 지적된 것: Live API, 명시적 캐싱(암묵적 캐싱만), 이미지·오디오 생성. 초기에 일부 사용자가 `404 NOT_FOUND`를 겪었다는 보고가 있다.
+
+## 폐기 (2026-12-23 확인)
+- `gemini-4-argon`은 2026-12-15에 종료됐다. 기존 프로젝트의 API 요청은 `gemini-4-carbon`으로 넘어가고 새 프로젝트는 호출할 수 없다. [확인] [변경 내역](https://aistudio.google.com/docs/changelog) · [폐기 일정](https://aistudio.google.com/docs/deprecations)

@@ -13,7 +13,7 @@ Kanana-2 (30B-A3B)의 기술 연구 작업을 직접 측정한 자료는 찾지 
 - MMLU 80.80, KMMLU 67.32, HAERAE 75.57(Qwen 53.41), GPQA-Diamond 42.93, 추론 모델 AIME 2024 78.3.
 
 **기술 연구 작업에서 따로 확인할 것**
-- 벤치마크 해석, 가격·사양 수치 인용 정확도, 비교 결론의 근거 제시를 같은 과제로 비교 모델과 직접 대조한다. [추정]
+- 벤치마크 해석, 가격·사양 수치 인용 정확도, 비교 결론의 근거 제시를 같은 과제로 비교 모델과 직접 대조한다. [권고]
 
 ## 4. 근거와 한계
 - [Hugging Face kanana-2-30b-a3b-instruct](https://huggingface.co/kakaocorp/kanana-2-30b-a3b-instruct)

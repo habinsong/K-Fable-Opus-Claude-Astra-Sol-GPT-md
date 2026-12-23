@@ -29,7 +29,7 @@
 ## 4. 근거와 한계
 - 벤더 수치(카드를 옮긴 보도): [OrcaRouter: GLM-5.3 릴리즈](https://www.orcarouter.ai/zh-TW/blog/glm-5-3-leak), [EvoLink: GLM-5.3 릴리즈](https://evolink.ai/blog/glm-5-3-release) (스니펫만) [부분: 벤더 주장]
 - 독립 평가 점수(버전 충돌): [Artificial Analysis: GLM-5.3 (max)](https://artificialanalysis.ai/models/glm-5-3), [릴리즈 목록](https://artificialanalysis.ai/models/releases/glm-5-3) (스니펫만) [부분, 충돌]
-- SWE Multilingual 상태: [BenchLM: GLM-5 대 GLM-5.3](https://benchlm.ai/md/compare/glm-5-vs-glm-5-3.md) [부분: 집계 사이트]
+- SWE Multilingual 상태: [BenchLM: GLM-5 대 GLM-5.3](https://web.archive.org/web/20260815175918/https://benchlm.ai/md/compare/glm-5-vs-glm-5-3.md) [부분: 집계 사이트]
 - 추가 확인(2026-11-19 웹 검색): [Artificial Analysis: glm-5-3 모델 페이지](https://artificialanalysis.ai/models/glm-5-3)
 - 추가 확인(2026-11-19 해외 커뮤니티·포럼): [Cloudflare: GLM-5.3 Workers AI 요청 간 KV 캐시 노출(제목만 확인)](https://blog.cloudflare.com/kv-cache-exposure-remediation/)
 - 추가 확인(2026-11-19 해외 커뮤니티·포럼): [Hacker News: GLM 5.3 Flash 한 달 사용기 스레드](https://news.ycombinator.com/item?id=49934620)

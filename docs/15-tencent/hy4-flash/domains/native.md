@@ -14,7 +14,7 @@ Tencent Hy4 Flash 전용 네이티브 작업 측정은 찾지 못했다. [미확
 - 작업당 출력 토큰 50% 감소(강화 학습)를 벤더가 주장한다. 짧은 출력이 장점이지만 코드 완결성은 별개다. [부분, 벤더 주장]
 
 **네이티브 작업에서 따로 확인할 것**
-- 메모리 안전·동시성 버그 진단 정확도, 디버거·새니타이저 출력의 해석를 같은 과제로 비교 모델과 직접 대조한다. 이 문서의 수치를 네이티브 작업 성능으로 읽지 않는다. [추정]
+- 메모리 안전·동시성 버그 진단 정확도, 디버거·새니타이저 출력의 해석을 같은 과제로 비교 모델과 직접 대조한다. 이 문서의 수치를 네이티브 작업 성능으로 읽지 않는다. [권고]
 
 ## 4. 근거와 한계
 - [Tencent 보도자료(newswire)](https://www.newswire.ca/news-releases/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows-804953901.html)

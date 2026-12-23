@@ -24,7 +24,7 @@
 - **터미널·환경 설정 작업에 쓰지 않는다.** 터미널 항목이 17로 매우 낮고 한 작업이 1시간을 넘는다. [부분: 2차 글이 옮긴 코딩 에이전트 지수]
 
 ## 4. 근거와 한계
-- 벤더 수치·하네스: [DataNorth: Qwen3.8-Max 출시](https://datanorth.ai/news/alibaba-releases-qwen3-8-max), [Baseten: Qwen 3.8 Max](https://www.baseten.co/blog/qwen-38-max-alibaba-frontier-reasoning-model/) (스니펫만) [부분: 벤더 주장]
+- 벤더 수치·하네스: [DataNorth: Qwen3.8-Max 출시](https://datanorth.ai/news/alibaba-releases-qwen3-8-max), [Baseten: Qwen 3.8 Max](https://www.baseten.co/blog/qwen-38-max-alibaba-frontier-reasoning-model/) (스니펫만) [부분: 벤더 주장] (2026-12-23 접속 불가, 사본 없음)
 - 독립 평가 점수·토큰: [Artificial Analysis: Qwen3.8 Max (0902)](https://artificialanalysis.ai/models/qwen3-8-max), [Artificial Analysis: Qwen3.8 Max (0803)](https://artificialanalysis.ai/models/qwen3-8-max-0803) (스니펫만) [부분, 충돌]
 - 추가 확인(2026-11-19 웹 검색): [Artificial Analysis Coding Agent Index v2.1 표(2차 정리)](https://freakyjolly.com/coding-agent-index-v2-1-explained/)
 - 한계: 언어별 시스템 코드 평가와 도구 호출 오류율의 독립 자료가 없다.

@@ -20,7 +20,7 @@
 - **모르는 사실을 모른다고 하지 않고 틀리게 답하는 경향이 강하다.** 사실·수치·인용은 출처 원문으로 확인하고 "모르면 모른다고 쓴다"를 지시에 넣는다. 사실 질문 기준 오답 비율이 85.5%다. [부분: 독립 측정을 옮긴 집계 페이지]
 
 ## 4. 근거와 한계
-- 벤치마크(모델 카드 인용, 추론 모드·도구 없음): [DataLearner: Gemma 4 31B](https://www.datalearner.com/en/ai-models/pretrained-models/gemma-4-31b), [Gemma 4 benchmarks (gemma4all)](https://gemma4all.com/blog/gemma-4-benchmarks-performance) [부분: 2차]
+- 벤치마크(모델 카드 인용, 추론 모드·도구 없음): [DataLearner: Gemma 4 31B](https://www.datalearner.com/en/ai-models/pretrained-models/gemma-4-31b), [Gemma 4 benchmarks (gemma4all)](https://gemma4all.com/blog/gemma-4-benchmarks-performance) [부분: 2차] (2026-12-23 접속 불가, 사본 없음)
 - 값 회상 일화: [Reddit 스냅샷](https://reddit.sentinel-team.org/posts/1shdhui/snapshots/2026-04-11T01%3A00%3A59.600359Z) [부분: 개인 후기]
 - 추가 확인(2026-11-19 웹 검색): [BenchLM: AA-Omniscience 환각률(2026-11-19, Artificial Analysis 수치를 옮긴 미러)](https://benchlm.ai/benchmarks/omnisciencehallucinationrate)
 - 한계: 하드웨어 설계에 대한 31B 평가가 없다. "쓰지 않는다"는 일반 지표와 구조에서 도출한 보수적 권고다.

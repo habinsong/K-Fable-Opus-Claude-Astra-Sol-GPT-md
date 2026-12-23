@@ -14,7 +14,7 @@ Nemotron 3.5 Super VL 전용 기술 연구 작업 측정은 찾지 못했다. [�
 - 독립 지수 26(미국 오픈 가중치 최상위). 이전 Nemotron 3 Super(13)의 두 배다. [부분: Artificial Analysis 게시글 요약]
 
 **기술 연구 작업에서 따로 확인할 것**
-- 벤치마크 해석, 가격·사양 수치 인용 정확도, 비교 결론의 근거 제시를 같은 과제로 비교 모델과 직접 대조한다. 이 문서의 수치를 기술 연구 작업 성능으로 읽지 않는다. [추정]
+- 벤치마크 해석, 가격·사양 수치 인용 정확도, 비교 결론의 근거 제시를 같은 과제로 비교 모델과 직접 대조한다. 이 문서의 수치를 기술 연구 작업 성능으로 읽지 않는다. [권고]
 
 ## 4. 근거와 한계
 - [Hugging Face: NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16)

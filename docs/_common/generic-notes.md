@@ -15,7 +15,7 @@
 
 ## 앱
 - 일부 모델이 기능을 희생해 컴파일 성공만 맞춘다. 실패 유형은 리소스 연결 오류와 API 버전 문제다. [AppForge (arXiv 2510.07740)](https://arxiv.org/pdf/2510.07740) [부분: 검색 요약]
-- 패치 텍스트만 보는 모바일 평가는 빌드 시점 오류를 놓친다. [AppForge 평가 설명](https://www.alphaxiv.org/benchmarks/fudan-university/appforge) [부분]
+- 패치 텍스트만 보는 모바일 평가는 빌드 시점 오류를 놓친다. [AppForge 평가 설명](https://web.archive.org/web/20260216091521/https://www.alphaxiv.org/benchmarks/fudan-university/appforge) [부분]
 - 한계: Swift·Kotlin의 폐기 API 호출을 모델별로 센 연구는 찾지 못했다. [미확인]
 
 ## 네이티브

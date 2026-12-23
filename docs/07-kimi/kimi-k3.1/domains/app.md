@@ -30,7 +30,7 @@
 
 ## 4. 근거와 한계
 - 데이터 정책(2차): [DevelopersDigest: Moonshot 보관](https://www.developersdigest.tech/models/data-retention/moonshot), [Standard Compute: Moonshot](https://standardcompute.com/providers/moonshotai), [Security Scientist: Kimi 데이터 프라이버시](https://www.securityscientist.net/blog/12-questions-and-answers-about-kimi-data-privacy-as-a-chinese-model/) (스니펫만) [부분, 충돌]
-- K3 라이선스(2차): [Unite.AI: Kimi K3 라이선스](https://www.unite.ai/moonshot-opens-kimi-k3-weights-under-a-revenue-tiered-license/), [OpenRouter: Kimi K3는 오픈소스인가](https://openrouter.ai/blog/insights/kimi-k3-open-source/) (스니펫만) [부분: 2차, 원문 미확인]
+- K3 라이선스(2차): [Unite.AI: Kimi K3 라이선스](https://www.unite.ai/moonshot-opens-kimi-k3-weights-under-a-revenue-tiered-license/), [OpenRouter: Kimi K3는 오픈소스인가](https://web.archive.org/web/20260924015305/https://openrouter.ai/blog/insights/kimi-k3-open-source/) (스니펫만) [부분: 2차, 원문 미확인]
 - 가용성·가격: [Cryptopolitan: 쿼터 초기화](https://www.cryptopolitan.com/moonshot-resets-kimi-k3-1-pro-quotas-after-rate-limit-apology/), [Price Per Token: K3.1 Pro](https://pricepertoken.com/pricing-page/model/moonshotai-kimi-k3.1-pro) (스니펫만) [부분]
 - 추가 확인(2026-11-19 웹 검색): [Artificial Analysis Coding Agent Index v2.1 표(2차 정리)](https://freakyjolly.com/coding-agent-index-v2-1-explained/)
 - 추가 확인(2026-11-19 웹 검색): [Artificial Analysis: kimi-k3-1-pro 모델 페이지](https://artificialanalysis.ai/models/kimi-k3-1-pro)

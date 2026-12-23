@@ -13,7 +13,7 @@ Solar Open 2의 하드웨어 작업을 직접 측정한 자료는 찾지 못했�
 - H200 4장 이상(권장 8장), vLLM Upstage 포크, 컨텍스트 1M. Upstage Solar License(표기 의무).
 
 **하드웨어 작업에서 따로 확인할 것**
-- 데이터시트·회로도 입력의 정확도, HDL 시뮬레이션 루프, 수치·단위 환각 빈도를 같은 과제로 비교 모델과 직접 대조한다. [추정]
+- 데이터시트·회로도 입력의 정확도, HDL 시뮬레이션 루프, 수치·단위 환각 빈도를 같은 과제로 비교 모델과 직접 대조한다. [권고]
 
 ## 4. 근거와 한계
 - [Hugging Face Solar-Open2-250B](https://huggingface.co/upstage/Solar-Open2-250B)

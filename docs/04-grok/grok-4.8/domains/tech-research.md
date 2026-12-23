@@ -26,6 +26,6 @@
 - 출시 전 기술 선정은 Grok 4.7과 다른 후보로 진행한다. 공식 발표와 독립 측정이 나오기 전에는 4.8을 도입 후보로 확정하지 않는다.
 
 ## 4. 근거와 한계
-- 일정 지연 사례·로드맵: [Digg: 머스크의 Grok 4.6 일정](https://digg.com/ai/gbd7y7ff), [Basenor: Grok 4.6 로드맵](https://www.basenor.com/blogs/news/grok-4-6-confirmed-what-we-know-from-the-xai-roadmap), [Tech Insider: Grok 4.8](https://tech-insider.org/elon-musk-grok-4-8-3-trillion-parameter-2026/) (스니펫만) [부분: 2차, 수치 충돌]
+- 일정 지연 사례·로드맵: [Digg: 머스크의 Grok 4.6 일정](https://digg.com/ai/gbd7y7ff), [Basenor: Grok 4.6 로드맵](https://www.basenor.com/blogs/news/grok-4-6-confirmed-what-we-know-from-the-xai-roadmap), [Tech Insider: Grok 4.8](https://tech-insider.org/elon-musk-grok-4-8-3-trillion-parameter-2026/) (스니펫만) [부분: 2차, 수치 충돌] (2026-12-23 접속 불가, 사본 없음)
 - 4.7 기준 가격·토큰·정책 출처는 `04-grok/grok-4.7/tech-research.md`의 출처에 있다.
 - 한계: 공식 발표 전이라 모든 모델별 항목이 [미확인]이다. 출시 후 갱신한다.

@@ -30,7 +30,7 @@
 ## 4. 근거와 한계
 - 대표 수치·조건·자리표시: [BenchmarkList: Kimi K3.1 Pro](https://benchmarklist.com/models/moonshotai-kimi-k3.1-pro/), [OrcaRouter: K3.1 Pro 벤치마크](https://www.orcarouter.ai/blog/kimi-k3-1-pro-benchmark), [DataLearner: K3.1 대 K3](https://www.datalearner.com/ai-models/compare/kimi-k3-1/vs/kimi-k3) (스니펫만) [부분: 벤더 주장]
 - 사이버 능력 축소: [VKTR: K3.1 Pro와 사이버 능력 제한](https://www.vktr.com/ai-platforms/kimi-k31-pro-nears-top-proprietary-models-as-moonshot-limits-its-cyber-skills/), [WinZheng: 사이버 능력 약화](https://www.winzheng.com/en/article/kimi-k31-pro-open-weights-cyber-capability-weakening) (스니펫만) [부분: 벤더 주장 포함]
-- Kimi Code 안내·도구 호출 수치(비공식): [DEV: Kimi K3와 Kimi Code](https://dev.to/hassann/how-to-use-kimi-k3-for-coding-with-kimi-code-3d7a), [kimi-ai.chat(비공식)](https://kimi-ai.chat/guide/kimi-code/) (스니펫만) [부분/미확인]
+- Kimi Code 안내·도구 호출 수치(비공식): [DEV: Kimi K3와 Kimi Code](https://dev.to/hassann/how-to-use-kimi-k3-for-coding-with-kimi-code-3d7a), [kimi-ai.chat(비공식)](https://kimi-ai.chat/guide/kimi-code/) (스니펫만) [부분/미확인] (2026-12-23 접속 불가, 사본 없음)
 - 추가 확인(2026-11-19 웹 검색): [Artificial Analysis Coding Agent Index v2.1 표(2차 정리)](https://freakyjolly.com/coding-agent-index-v2-1-explained/)
 - 추가 확인(2026-11-19 웹 검색): [Artificial Analysis: kimi-k3-1-pro 모델 페이지](https://artificialanalysis.ai/models/kimi-k3-1-pro)
 - 추가 확인(2026-11-19 해외 커뮤니티·포럼): [Hacker News: Kimi K3.1 Pro 스레드](https://news.ycombinator.com/item?id=50212065)

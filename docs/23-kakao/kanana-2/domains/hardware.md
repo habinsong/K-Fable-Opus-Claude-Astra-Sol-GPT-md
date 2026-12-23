@@ -13,7 +13,7 @@ Kanana-2 (30B-A3B)의 하드웨어 작업을 직접 측정한 자료는 찾지 �
 - 30B 총·3B 활성, BF16 가중치 약 62GB(계산). 컨텍스트 32,768, YaRN 128K. Kanana License.
 
 **하드웨어 작업에서 따로 확인할 것**
-- 데이터시트·회로도 입력의 정확도, HDL 시뮬레이션 루프, 수치·단위 환각 빈도를 같은 과제로 비교 모델과 직접 대조한다. [추정]
+- 데이터시트·회로도 입력의 정확도, HDL 시뮬레이션 루프, 수치·단위 환각 빈도를 같은 과제로 비교 모델과 직접 대조한다. [권고]
 
 ## 4. 근거와 한계
 - [Hugging Face kanana-2-30b-a3b-instruct](https://huggingface.co/kakaocorp/kanana-2-30b-a3b-instruct)

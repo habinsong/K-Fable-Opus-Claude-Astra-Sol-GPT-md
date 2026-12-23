@@ -85,6 +85,14 @@ def verb_context(m: "re.Match[str]", ctx: Ctx) -> bool:
     return not (prev and prev.group(1).lower() in _DET)
 
 
+def no_modal_have(m: "re.Match[str]", ctx: Ctx) -> bool:
+    """'will have the ability to'를 'can'으로 바꾸면 'will can'이 된다."""
+    if not re.match(r"(?:have|are)\b", m.group(0), re.I):
+        return True
+    before = ctx.masked[max(0, m.start() - 24):m.start()]
+    return not re.search(r"\b(?:will|would|may|might|must|should|shall|could|can|to|not)\s+$|n['’]t\s+$", before, re.I)
+
+
 # ---------------------------------------------------------------- repl: 영어
 
 def word_map(mapping: Dict[str, str]) -> Callable:

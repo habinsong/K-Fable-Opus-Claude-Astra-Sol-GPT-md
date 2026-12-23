@@ -16,3 +16,6 @@
 | 설명 글 | [https://medium.com/data-science-in-your-pocket/google-gemini-4-sodium-3e0efab05855](https://medium.com/data-science-in-your-pocket/google-gemini-4-sodium-3e0efab05855) | [부분] 검색 스니펫만 |
 - 공식 발표가 없어 1차 출처가 없다. 위 출처는 모두 전언이거나 요약만 본 것이다.
 - 잠정 규칙의 근거: 같은 저장소의 `03-gemini/gemini-4-hydrogen/` 문서.
+
+## 재확인 (2026-12-23, 웹 검색)
+- Gemini 4 Sodium의 출시나 공식 언급을 찾지 못했다. 12월 검색에 잡힌 Google의 새 이름은 Gemini Live 계열과 [Gemini Helium](https://deepmind.google/models/model-cards/gemini-helium/)이다. 미출시 상태를 유지한다. [미확인]

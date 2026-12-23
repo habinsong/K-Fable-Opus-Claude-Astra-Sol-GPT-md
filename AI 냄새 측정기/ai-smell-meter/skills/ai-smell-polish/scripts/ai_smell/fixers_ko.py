@@ -39,12 +39,7 @@ def deohada(m: "re.Match[str]", ctx: Ctx) -> Optional[str]:
         if rep.startswith("더 "):
             return rep
         return f"{noun}{part} {rep}"
-    fallback_map = {
-        "더하다": "보태다", "더한다": "보탠다", "더하고": "보태고", "더하며": "보태며",
-        "더했다": "보탰다", "더해": "보태", "더하여": "보태어",
-    }
-    fb = fallback_map.get(v, "보태다")
-    return f"{noun}{part} {fb}"
+    return None
 
 
 _JAEDA_MAP = {
@@ -57,8 +52,8 @@ def jaeda(m: "re.Match[str]", ctx: Ctx) -> Optional[str]:
     """'오류율을 잰다' -> '오류율을 비교한다'."""
     lead = m.group("lead") or ""
     v = m.group("v")
-    rep = _JAEDA_MAP.get(v, "비교한다")
-    return lead + rep
+    rep = _JAEDA_MAP.get(v)
+    return None if rep is None else lead + rep
 
 
 _JJAK_MAP = {
@@ -76,7 +71,7 @@ def jjak(m: "re.Match[str]", ctx: Ctx) -> Optional[str]:
     """'짝지어' -> '맞추어', '짝을 이루어' -> '함께'."""
     raw = m.group(0)
     norm = re.sub(r"\s+", " ", raw.strip())
-    return _JJAK_MAP.get(norm, _JJAK_MAP.get(raw, "맞추어"))
+    return _JJAK_MAP.get(norm)
 
 
 _SSANG_MAP = {
@@ -91,7 +86,7 @@ def ssang(m: "re.Match[str]", ctx: Ctx) -> Optional[str]:
     """'쌍을 이루어' -> '함께', '쌍으로' -> '둘씩'."""
     raw = m.group(0)
     norm = re.sub(r"\s+", " ", raw.strip())
-    return _SSANG_MAP.get(norm, _SSANG_MAP.get(raw, "함께"))
+    return _SSANG_MAP.get(norm)
 
 
 _SINHO_PRED_MAP = {
@@ -132,7 +127,7 @@ def sinho(m: "re.Match[str]", ctx: Ctx) -> Optional[str]:
         return rep + p
     raw = m.group("w")
     norm = re.sub(r"\s+", " ", raw.strip())
-    return _SINHO_PRED_MAP.get(norm, _SINHO_PRED_MAP.get(raw, "단서가 된다"))
+    return _SINHO_PRED_MAP.get(norm)
 
 
 _JEONPA_END = {
@@ -146,7 +141,8 @@ def jeonpa(m: "re.Match[str]", ctx: Ctx) -> Optional[str]:
     """'지식을 전파한다' -> '지식을 전달한다', '문화가 전파되었다' -> '문화가 퍼졌다'."""
     lead = m.group("lead") or ""
     end = m.group("end")
-    return lead + _JEONPA_END.get(end, "전달한다")
+    rep = _JEONPA_END.get(end)
+    return None if rep is None else lead + rep
 
 
 def jadong(m: "re.Match[str]", ctx: Ctx) -> Optional[str]:
@@ -204,8 +200,7 @@ def mildo(m: "re.Match[str]", ctx: Ctx) -> Optional[str]:
         if v.startswith("높이"):
             end = v[2:]
             return "짜임새를 갖추" + end
-        return "짜임새가 있다"
-    return "짜임새"
+    return None
 
 
 _BAKDA_MAP = {
@@ -223,4 +218,4 @@ def bakda(m: "re.Match[str]", ctx: Ctx) -> Optional[str]:
     """'값을 박아 넣는다' -> '값을 직접 넣는다', '박아 둔다' -> '적어 둔다'."""
     raw = m.group("w")
     norm = re.sub(r"\s+", " ", raw.strip())
-    return _BAKDA_MAP.get(norm, _BAKDA_MAP.get(raw, "직접 넣는다"))
+    return _BAKDA_MAP.get(norm)

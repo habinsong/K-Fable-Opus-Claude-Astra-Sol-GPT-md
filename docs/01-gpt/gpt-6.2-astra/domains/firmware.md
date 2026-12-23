@@ -36,7 +36,7 @@
 - Terminal-Bench 수치 불일치: [Vellum](https://www.vellum.ai/blog/gpt-6-astra-benchmarks-explained), [DataCamp](https://www.datacamp.com/blog/gpt-6-astra) [부분]
 - 추가 확인(2026-11-19 웹 검색): [Artificial Analysis: gpt-6-2-astra 모델 페이지](https://artificialanalysis.ai/models/gpt-6-2-astra)
 - 추가 확인(2026-11-19 웹 검색): [Artificial Analysis Coding Agent Index v2.1 표(2차 정리)](https://freakyjolly.com/coding-agent-index-v2-1-explained/)
-- 추가 확인(2026-11-19 웹 검색): [GPTunneL: GPT-6.2 Astra·Sol 후기 모음](https://www.gptunnel.ru/en/blog/gpt-6-2-astra-sol-reviews)
+- 추가 확인(2026-11-19 웹 검색): [GPTunneL: GPT-6.2 Astra·Sol 후기 모음](https://web.archive.org/web/20261209144205/https://www.gptunnel.ru/en/blog/gpt-6-2-astra-sol-reviews)
 - 추가 확인(2026-11-19 웹 검색): [Android Headlines: GPT-6.2 Astra·Sol 출시 평가](https://www.androidheadlines.com/2026/11/openai-gpt-6-2-astra-sol-release-reviews.html)
 - 추가 확인(2026-11-19 해외 커뮤니티·포럼): [HumanLayer: SlopCodeBench 2026-10 (독립 벤치마크)](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/benchmarking-new-models-on-slop-code-bench.md)
 - 추가 확인(2026-11-19 해외 커뮤니티·포럼): [Hacker News: GPT-6.2 Astra·Sol 스레드](https://news.ycombinator.com/item?id=50535230)

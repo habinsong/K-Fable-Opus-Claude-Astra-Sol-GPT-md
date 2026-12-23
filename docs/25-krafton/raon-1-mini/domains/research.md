@@ -13,7 +13,7 @@ Raon-1 mini (preview)의 연구 작업을 직접 측정한 자료는 찾지 못�
 - 컨텍스트 262,144, AA-LCR 67.3(Qwen3.6 69.3). RDA 선형 어텐션으로 KV 캐시가 작다.
 
 **연구 작업에서 따로 확인할 것**
-- 논문 인용의 실재 여부, 통계 수치 처리, 가설과 사실의 구분를 같은 과제로 비교 모델과 직접 대조한다. [추정]
+- 논문 인용의 실재 여부, 통계 수치 처리, 가설과 사실의 구분을 같은 과제로 비교 모델과 직접 대조한다. [권고]
 
 ## 4. 근거와 한계
 - [Raon-1-mini-preview README](https://github.com/krafton-ai/Raon-1-mini-preview/blob/main/README.md)

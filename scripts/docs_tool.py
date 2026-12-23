@@ -6,6 +6,8 @@
   python3 -I scripts/docs_tool.py check             # 구조·분리 검사 (누락은 경고)
   python3 -I scripts/docs_tool.py check --complete  # 모델 폴더마다 분야 문서와 docs 대응을 필수로 검사
   python3 -I scripts/docs_tool.py check --skip-blocks  # 주입 전 초안: 블록 일치 비교 생략
+  python3 -I scripts/docs_tool.py stats             # 모델별 근거 수준·출처 수·기준일 집계 (--json)
+  python3 -I scripts/docs_tool.py links             # docs/의 출처 URL이 열리는지 확인 (네트워크 사용)
 
 루트 폴더:
   universal/                      모델에 상관없이 쓰는 범용 지침. 분야 문서 8개 + 한국어 윤문 3개 + ko-core.md
@@ -28,8 +30,13 @@
   범용 2절        universal/<분야>.md 의 <!-- BEGIN:generic --> 블록 → 모델 전용 2절이 없는 md 문서에 주입. 모델 전용 2절을 쓰면 generic 블록을 지운다.
                  근거는 docs/_common/generic-notes.md
 """
+import http.client
+import json
 import re
 import sys
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,7 +48,8 @@ FAMILIES = ["01-gpt", "02-claude", "03-gemini", "04-grok", "05-deepseek", "06-qw
             "07-kimi", "08-glm", "09-gemma", "10-muse", "11-minimax",
             "12-mistral", "13-microsoft", "14-nvidia", "15-tencent", "16-baidu", "17-thinking-machines",
             "18-lg", "19-sk-telecom", "20-upstage", "21-motif", "22-naver", "23-kakao", "24-kt",
-            "25-krafton", "26-xiaomi"]
+            "25-krafton", "26-xiaomi",
+            "27-amazon", "28-stepfun", "29-prime-intellect", "30-meituan", "31-bytedance", "32-ibm", "33-cohere", "34-inclusion-ai", "35-trillion-labs", "36-nc-ai", "37-konan", "38-saltlux"]
 DOMAINS = ["web", "app", "native", "hardware", "firmware",
            "web-research", "research", "tech-research"]
 GLOBAL_FILES = ["AGENTS.md", "CLAUDE.md", "GEMINI.md"]
@@ -437,6 +445,105 @@ def check_docs(errors, warns, complete):
                     errors.append(f"{rel}: {len(text.splitlines())}줄 > {HARD_LIMIT}")
 
 
+# 모델 목록 표가 있는 문서. 모델 폴더를 더하면 두 곳 모두에 올린다.
+INDEX_DOCS = ["README.md", "docs/README.md"]
+
+
+def check_index(errors):
+    """README의 모델 목록 표에 빠진 모델 폴더가 없는지 본다."""
+    models = sorted({(p.parent.parent.name, p.parent.name) for p in md_files()})
+    for rel in INDEX_DOCS:
+        path = ROOT / rel
+        if not path.exists():
+            continue
+        rows = {}
+        for line in read(path).splitlines():
+            m = re.match(r"\| `(\d\d-[a-z-]+)/?` \|", line)
+            if m:
+                rows[m.group(1)] = set(re.findall(r"`([^`]+)`", line)[1:])
+        if not rows:
+            continue
+        for fam, model in models:
+            if model not in rows.get(fam, set()):
+                errors.append(f"{rel}: 모델 목록 표에 {fam}/{model} 없음")
+
+
+LEVEL_TAG = re.compile(r"\[(확인|부분|미확인|추정)")
+# 위키백과처럼 주소 안에 괄호 한 쌍이 있는 경우까지 읽는다.
+URL_RE = re.compile(r"https?://(?:\([^\s()]*\)|[^\s()>\]`\"'|<])+")
+BASE_DATE = re.compile(r"기준일: (\d{4}-\d\d-\d\d)")
+
+
+def model_stats():
+    """docs/<계열>/<모델>마다 근거 수준 태그 수, 서로 다른 출처 URL 수, 가장 늦은 기준일을 센다."""
+    out = []
+    for fam in FAMILIES:
+        for mdir in sorted(p for p in (DOCS / fam).glob("*") if p.is_dir()):
+            text = "\n".join(read(p) for p in sorted(mdir.rglob("*.md")))
+            levels = {k: 0 for k in ("확인", "부분", "미확인", "추정")}
+            for tag in LEVEL_TAG.findall(text):
+                levels[tag] += 1
+            total = sum(levels.values())
+            out.append({
+                "model": f"{fam}/{mdir.name}", **levels,
+                "확인 비율": round(levels["확인"] / total, 3) if total else None,
+                "출처 수": len({u.rstrip(".,;:") for u in URL_RE.findall(text)}),
+                "기준일": max(BASE_DATE.findall(text), default=None),
+            })
+    return out
+
+
+def stats(as_json):
+    rows = model_stats()
+    if as_json:
+        print(json.dumps(rows, ensure_ascii=False, indent=2))
+        return 0
+    print("모델\t확인\t부분\t미확인\t추정\t확인비율\t출처\t기준일")
+    for r in rows:
+        ratio = "-" if r["확인 비율"] is None else f"{r['확인 비율']:.0%}"
+        print(f"{r['model']}\t{r['확인']}\t{r['부분']}\t{r['미확인']}\t{r['추정']}\t{ratio}\t{r['출처 수']}\t{r['기준일'] or '-'}")
+    total = {k: sum(r[k] for r in rows) for k in ("확인", "부분", "미확인", "추정")}
+    print(f"합계: 모델 {len(rows)}개, " + ", ".join(f"{k} {v}" for k, v in total.items()))
+    return 0
+
+
+def doc_urls():
+    """docs/의 URL -> 그 URL을 인용한 파일 목록."""
+    found = {}
+    for p in sorted(DOCS.rglob("*.md")):
+        for u in URL_RE.findall(read(p)):
+            found.setdefault(u.rstrip(".,;:"), []).append(str(p.relative_to(ROOT)))
+    return found
+
+
+def probe(url, timeout=20):
+    """(분류, 설명). dead는 주소가 없어진 경우만이고, 차단·시간 초과는 unknown이다."""
+    req = urllib.request.Request(url, headers={"User-Agent": "docs-link-check/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return "ok", str(r.status)
+    except urllib.error.HTTPError as e:
+        return ("dead" if e.code in (404, 410) else "unknown"), str(e.code)
+    except (urllib.error.URLError, OSError, ValueError, http.client.HTTPException) as e:
+        return "unknown", type(e).__name__
+
+
+def links(as_json, fetch=probe):
+    urls = doc_urls()
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        results = dict(zip(urls, ex.map(fetch, urls)))
+    groups = {k: sorted(u for u, r in results.items() if r[0] == k) for k in ("ok", "dead", "unknown")}
+    if as_json:
+        print(json.dumps({k: [{"url": u, "code": results[u][1], "files": urls[u]} for u in v]
+                          for k, v in groups.items()}, ensure_ascii=False, indent=2))
+    else:
+        for u in groups["dead"]:
+            print(f"DEAD {results[u][1]} {u}  ({urls[u][0]} 외 {len(urls[u]) - 1}곳)")
+        print(f"links: {len(urls)}개, 열림 {len(groups['ok'])}, 없어짐 {len(groups['dead'])}, "
+              f"판정 못 함 {len(groups['unknown'])} (봇 차단·시간 초과 등)")
+    return 1 if groups["dead"] else 0
+
+
 def check(complete, skip_blocks=False):
     errors, warns = [], []
     for fam in FAMILIES:
@@ -450,6 +557,7 @@ def check(complete, skip_blocks=False):
     check_global_files(errors)
     check_docs(errors, warns, complete)
     check_fact_tables(errors)
+    check_index(errors)
     for w in warns:
         print("WARN ", w)
     for e in errors:
@@ -464,6 +572,10 @@ def main(argv):
         return sync()
     if len(argv) >= 2 and argv[1] == "check":
         return check("--complete" in argv, "--skip-blocks" in argv)
+    if len(argv) >= 2 and argv[1] == "stats":
+        return stats("--json" in argv)
+    if len(argv) >= 2 and argv[1] == "links":
+        return links("--json" in argv)
     print(__doc__)
     return 2
 

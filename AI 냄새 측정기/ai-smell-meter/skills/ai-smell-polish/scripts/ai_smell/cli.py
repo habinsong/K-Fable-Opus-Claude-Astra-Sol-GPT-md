@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 from typing import List, Optional
@@ -51,6 +52,12 @@ def cmd_analyze(args) -> int:
 
 
 def cmd_polish(args) -> int:
+    if args.in_place:
+        if not args.path or args.path == "-" or args.text is not None or args.format == "json":
+            _out("오류: --in-place는 파일 경로가 필요하고 --text, --format json과 함께 쓸 수 없습니다.", sys.stderr)
+            return 2
+        with open(args.path, "rb") as fh:
+            fh.read().decode("utf-8")                  # UTF-8이 아니면 덮어쓰기 전에 멈춘다(ValueError)
     text = read_input(args.path, args.text)
     res = polish(text, tier=args.tier, genre=args.genre, lang=args.lang, ban=_ban(args))
     ver = verify(res.original, res.text, genre=args.genre, lang=args.lang)
@@ -59,13 +66,16 @@ def cmd_polish(args) -> int:
         _out(json.dumps(report.polish_dict(res, ver), ensure_ascii=False, indent=2))
         return 1 if ver.status == "FAIL" else 0
     if args.in_place:
-        if not args.path or args.path == "-":
-            _out("오류: --in-place는 파일 경로가 필요합니다.", sys.stderr)
-            return 2
-        shutil.copyfile(args.path, args.path + ".bak")
+        if ver.status == "FAIL":
+            _out(summary + "\n  대조 검증이 FAIL이라 파일을 고치지 않았습니다.", sys.stderr)
+            return 1
+        backup, n = args.path + ".bak", 1
+        while os.path.exists(backup):                   # 앞서 만든 원본 백업은 덮어쓰지 않는다
+            backup, n = f"{args.path}.bak{n}", n + 1
+        shutil.copyfile(args.path, backup)
         with open(args.path, "w", encoding="utf-8", newline="") as fh:
             fh.write(res.output)
-        _out(summary + f"\n  원본은 {args.path}.bak 으로 보관했습니다.")
+        _out(summary + f"\n  원본은 {backup} 으로 보관했습니다.")
     elif args.out:
         with open(args.out, "w", encoding="utf-8", newline="") as fh:
             fh.write(res.output)

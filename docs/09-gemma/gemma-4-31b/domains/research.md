@@ -21,7 +21,7 @@
 - **모르는 사실을 모른다고 하지 않고 틀리게 답하는 경향이 강하다.** 사실·수치·인용은 출처 원문으로 확인하고 "모르면 모른다고 쓴다"를 지시에 넣는다. 사실 질문 기준 오답 비율이 85.5%다. [부분: 독립 측정을 옮긴 집계 페이지]
 
 ## 4. 근거와 한계
-- 벤치마크(모델 카드 인용, 추론 모드·도구 없음)와 Qwen 3.5 비교: [DataLearner: Gemma 4 31B](https://www.datalearner.com/en/ai-models/pretrained-models/gemma-4-31b), [Gemma 4 benchmarks (gemma4all)](https://gemma4all.com/blog/gemma-4-benchmarks-performance), [AI Brew: Gemma 4 31B](https://aibrew-io.pages.dev/en/models/gemma-4-31b) [부분: 2차]
+- 벤치마크(모델 카드 인용, 추론 모드·도구 없음)와 Qwen 3.5 비교: [DataLearner: Gemma 4 31B](https://www.datalearner.com/en/ai-models/pretrained-models/gemma-4-31b), [Gemma 4 benchmarks (gemma4all)](https://gemma4all.com/blog/gemma-4-benchmarks-performance), [AI Brew: Gemma 4 31B](https://aibrew-io.pages.dev/en/models/gemma-4-31b) [부분: 2차] (2026-12-23 접속 불가, 사본 없음)
 - 독립 평가 점수(버전 충돌): [Artificial Analysis: Gemma 4](https://artificialanalysis.ai/articles/gemma-4-everything-you-need-to-know), [26B A4B vs 31B 비교](https://artificialanalysis.ai/models/comparisons/gemma-4-26b-a4b-vs-gemma-4-31b) (스니펫만) [부분, 충돌]
 - 참고문헌 정확도(타 모델 포함): [Biomedical Reference Generation Remains Unreliable across 26 LLMs](https://arxiv.org/pdf/2609.14988) [부분]
 - 추가 확인(2026-11-19 웹 검색): [Artificial Analysis: gemma-4-31b 모델 페이지](https://artificialanalysis.ai/models/gemma-4-31b)

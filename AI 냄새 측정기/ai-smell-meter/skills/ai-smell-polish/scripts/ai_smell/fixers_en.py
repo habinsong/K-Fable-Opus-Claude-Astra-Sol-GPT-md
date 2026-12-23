@@ -149,6 +149,8 @@ def en_tapestry(m: "re.Match[str]", ctx: Ctx) -> Optional[str]:
     """'rich tapestry of' -> 'diversity of', 'a rich tapestry' -> 'a diverse mixture'."""
     s = m.group(0)
     low = s.lower()
+    if re.search(r"\b[Aa]n\s+$", ctx.masked[max(0, m.start() - 4):m.start()]):
+        return None                    # 'an intricate tapestry'를 바꾸면 관사가 틀린다
     if "tapestry of" in low:
         return case_like(s, re.sub(r"\b(?:rich|vibrant|intricate|complex|diverse|woven)\s+tapestry\s+of\b", "diversity of", s, flags=re.I))
     return case_like(s, re.sub(r"\b(?:rich|vibrant|intricate|complex|diverse|woven)\s+tapestry\b", "diverse mix", s, flags=re.I))
@@ -183,7 +185,10 @@ def en_paradigm_shift(m: "re.Match[str]", ctx: Ctx) -> Optional[str]:
 
 
 def en_unlock(m: "re.Match[str]", ctx: Ctx) -> Optional[str]:
-    """'unlock the full potential' -> 'reach full potential'."""
+    """'unlocks the potential' -> 'reaches the potential'. 동사의 형태와 뒤의 낱말은 그대로 둔다."""
     s = m.group(0)
-    return re.sub(r"\b(unlock|unlocks|unlocked|unlocking)\s+(?:the\s+|its\s+|their\s+|your\s+)?(?:full\s+|true\s+|hidden\s+)?potential\b",
-                  lambda match: case_like(match.group(0), "reach full potential"), s, flags=re.I)
+    hit = re.match(r"(unlock(?:s|ed|ing)?)(\s.*\bpotential)$", s, re.I)
+    if not hit:
+        return None                    # 'unlock value', 'unlock secrets'는 'reach'로 바꿀 수 없다
+    vmap = {"unlock": "reach", "unlocks": "reaches", "unlocked": "reached", "unlocking": "reaching"}
+    return case_like(s, vmap[hit.group(1).lower()]) + hit.group(2)

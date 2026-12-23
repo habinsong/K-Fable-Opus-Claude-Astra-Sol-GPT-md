@@ -19,7 +19,7 @@ EMOJI_CLASS = ("[\U0001F300-\U0001FAFF\U0001F000-\U0001F2FF☀-➿⭐⬆⬅⬇"
 EMOJI = re.compile(EMOJI_CLASS)
 
 _PROTECT = [
-    re.compile(r"\A---\n.*?\n---[ \t]*(?:\n|\Z)", re.S),                # 앞머리(front matter)
+    re.compile(r"\A\ufeff?---\n.*?\n---[ \t]*(?:\n|\Z)", re.S),                # 앞머리(front matter)
     re.compile(r"^[ \t]*(`{3,}|~{3,})[^\n]*\n.*?(?:^[ \t]*\1[ \t]*$|\Z)", re.S | re.M),  # 코드 울타리
     re.compile(r"<!--.*?-->", re.S),
     re.compile(r"`[^`\n]+`"),
@@ -40,7 +40,10 @@ def read_input(path: Optional[str], text: Optional[str]) -> str:
     if text is not None:
         return text
     if path in (None, "-"):
-        return sys.stdin.read(MAX_BYTES)
+        data = sys.stdin.read(MAX_BYTES + 1)
+        if len(data) > MAX_BYTES:                      # 잘라서 고치면 뒷부분이 사라진다
+            raise ValueError(f"표준 입력이 {MAX_BYTES}자를 넘는다")
+        return data
     with open(path, "rb") as fh:
         raw = fh.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:

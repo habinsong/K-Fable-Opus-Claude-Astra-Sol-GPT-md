@@ -13,7 +13,7 @@ Solar Open 2의 웹 작업을 직접 측정한 자료는 찾지 못했다. [미�
 - SWE-Bench Verified 70.4(DeepSeek-V4-Flash 73.8), LiveCodeBench v6 92.4, Terminal Bench Hard 28.3, ArtifactsBench 55.9.
 
 **웹 작업에서 따로 확인할 것**
-- 프런트엔드 과제의 자기 검증 능력, 도구 호출 형식, 반복 작업 단가를 같은 과제로 비교 모델과 직접 대조한다. [추정]
+- 프런트엔드 과제의 자기 검증 능력, 도구 호출 형식, 반복 작업 단가를 같은 과제로 비교 모델과 직접 대조한다. [권고]
 
 ## 4. 근거와 한계
 - [Hugging Face Solar-Open2-250B](https://huggingface.co/upstage/Solar-Open2-250B)

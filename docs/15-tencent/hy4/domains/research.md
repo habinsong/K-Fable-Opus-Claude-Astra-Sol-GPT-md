@@ -14,7 +14,7 @@ Tencent Hy4 전용 연구 작업 측정은 찾지 못했다. [미확인] 아래�
 - 독립 지수 34.6(OpenRouter 목록 인용). 같은 사이트의 Qwen4-Max 43, Muse Ember 36보다 낮다. [부분]
 
 **연구 작업에서 따로 확인할 것**
-- 논문 인용의 실재 여부, 통계 수치 처리, 가설과 사실의 구분를 같은 과제로 비교 모델과 직접 대조한다. 이 문서의 수치를 연구 작업 성능으로 읽지 않는다. [추정]
+- 논문 인용의 실재 여부, 통계 수치 처리, 가설과 사실의 구분을 같은 과제로 비교 모델과 직접 대조한다. 이 문서의 수치를 연구 작업 성능으로 읽지 않는다. [권고]
 
 ## 4. 근거와 한계
 - [Tencent Hy4 정리(explainx)](https://explainx.ai/blog/tencent-hy4-official-release-770b-vision-computer-use-terminal-bench-44-4-weights-planned-2026)

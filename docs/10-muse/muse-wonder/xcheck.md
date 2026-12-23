@@ -26,5 +26,5 @@
 
 ## 출처
 - [The Batch (열리지 않음)](https://www.deeplearning.ai/the-batch/meta-releases-wonder-opens-spark/)
-- [emergent.sh](https://emergent.sh/news/meta-launches-muse-wonder-new-multimodal-ai)
+- [emergent.sh](https://emergent.sh/news/meta-launches-muse-wonder-new-multimodal-ai) (2026-12-23 접속 불가, 사본 없음)
 - [Muse Image·Video 발표](https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/)

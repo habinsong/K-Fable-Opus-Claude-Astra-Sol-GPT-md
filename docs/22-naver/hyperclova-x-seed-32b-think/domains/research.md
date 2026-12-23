@@ -13,7 +13,7 @@ HyperCLOVA X SEED 32B Think의 연구 작업을 직접 측정한 자료는 찾�
 - 컨텍스트 128K. 장문 평가 없음.
 
 **연구 작업에서 따로 확인할 것**
-- 논문 인용의 실재 여부, 통계 수치 처리, 가설과 사실의 구분를 같은 과제로 비교 모델과 직접 대조한다. [추정]
+- 논문 인용의 실재 여부, 통계 수치 처리, 가설과 사실의 구분을 같은 과제로 비교 모델과 직접 대조한다. [권고]
 
 ## 4. 근거와 한계
 - [Hugging Face HyperCLOVAX-SEED-Think-32B](https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-32B)

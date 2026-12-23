@@ -27,6 +27,6 @@
 ## 4. 근거와 한계
 - 사양·메모리·라이선스: [Gemma 4 model overview](https://ai.google.dev/gemma/docs/core), [Gemma 4 hardware requirements (Yotta Labs)](https://www.yottalabs.ai/post/gemma-4-hardware-requirements-gpu-memory-2026) (스니펫만) [부분]
 - 독립 평가 점수(버전 충돌): [Artificial Analysis: Gemma 4](https://artificialanalysis.ai/articles/gemma-4-everything-you-need-to-know), [26B A4B vs 31B 비교](https://artificialanalysis.ai/models/comparisons/gemma-4-26b-a4b-vs-gemma-4-31b) (스니펫만) [부분, 충돌]
-- 집계 벤치마크(SWE-bench 불일치): [BenchLM vs GLM-4.5](https://benchlm.ai/compare/gemma-4-31b-vs-glm-4-5), [BenchLM vs Grok 4.1 Fast](https://benchlm.ai/compare/gemma-4-31b-vs-grok-4-1-fast), [DataLearner 분석](https://www.datalearner.com/en/ai-models/pretrained-models/google-gemma-4-31b/analysis) [부분: 집계 사이트]
+- 집계 벤치마크(SWE-bench 불일치): [BenchLM vs GLM-4.5](https://web.archive.org/web/20260412135028/https://benchlm.ai/compare/gemma-4-31b-vs-glm-4-5), [BenchLM vs Grok 4.1 Fast](https://benchlm.ai/compare/gemma-4-31b-vs-grok-4-1-fast), [DataLearner 분석](https://www.datalearner.com/en/ai-models/pretrained-models/google-gemma-4-31b/analysis) [부분: 집계 사이트] (2026-12-23 접속 불가, 사본 없음)
 - Qwen3.6 27B와의 후기 비교: [HN 스레드](https://hn.nuxt.dev/item/48385906), [Brian Lovin HN](https://brianlovin.com/hn/47960507) [부분: 개인 후기]
 - 한계: 공식 모델 카드·LICENSE 본문을 직접 읽지 못했다. 도입 전에 모델 저장소에서 확인한다. 밀집 모델과의 통제된 비교 자료는 확보하지 못했다.

@@ -14,7 +14,7 @@ Inkling 2 Small 전용 기술 연구 작업 측정은 찾지 못했다. [미확�
 - 금융 지표(Vals Finance Index 61.5%, Finance Agent v2.1 67.5%, Vals Legal Index 73.9%)가 강점이라고 한다. [부분, 벤더 보고]
 
 **기술 연구 작업에서 따로 확인할 것**
-- 벤치마크 해석, 가격·사양 수치 인용 정확도, 비교 결론의 근거 제시를 같은 과제로 비교 모델과 직접 대조한다. 이 문서의 수치를 기술 연구 작업 성능으로 읽지 않는다. [추정]
+- 벤치마크 해석, 가격·사양 수치 인용 정확도, 비교 결론의 근거 제시를 같은 과제로 비교 모델과 직접 대조한다. 이 문서의 수치를 기술 연구 작업 성능으로 읽지 않는다. [권고]
 
 ## 4. 근거와 한계
 - [Thinking Machines: Introducing Inkling 2 Small](https://thinkingmachines.ai/news/inkling-2-small/)

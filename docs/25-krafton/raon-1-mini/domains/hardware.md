@@ -13,7 +13,7 @@ Raon-1 mini (preview)의 하드웨어 작업을 직접 측정한 자료는 찾�
 - RTX 5090 32GB에서 NVFP4, 컨텍스트 32,768 제한. KV 캐시 토큰당 약 8 KiB. DFlash2로 동시성 1에서 최대 2.18배.
 
 **하드웨어 작업에서 따로 확인할 것**
-- 데이터시트·회로도 입력의 정확도, HDL 시뮬레이션 루프, 수치·단위 환각 빈도를 같은 과제로 비교 모델과 직접 대조한다. [추정]
+- 데이터시트·회로도 입력의 정확도, HDL 시뮬레이션 루프, 수치·단위 환각 빈도를 같은 과제로 비교 모델과 직접 대조한다. [권고]
 
 ## 4. 근거와 한계
 - [Raon-1-mini-preview README](https://github.com/krafton-ai/Raon-1-mini-preview/blob/main/README.md)

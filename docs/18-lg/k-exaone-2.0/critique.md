@@ -17,6 +17,6 @@
 
 ## 재확인 (2026-11-19, 웹 검색, 사용자·후기 글)
 - [클리앙 게시글과 댓글](https://www.clien.net/service/board/park/19239311): 작성자는 모델이 이전보다 훨씬 큰데 벤치마크가 약 10% 오른 데 그쳐 **기대에 못 미친다**고 평가했다. 다만 큰 모델이라 지식이 많아 체감은 점수보다 나을 것이라 했다. 더 작은 Upstage Solar Open 2(250B)보다 점수가 낮은 것을 실망스럽다고 했다. 댓글은 Solar Open 2가 약 3분의 1 크기로 수학·코딩에서 같거나 낫다고 평가했고 독파모 최종 우승 팀이 달라질 수 있다는 추측도 있다. [부분: 개인 의견]
-- [Artificial Analysis 한국어 페이지](https://artificialanalysis.ai/ko/models/k-exaone-2-0-0803)는 지능 지수 31(비교군 평균 이상)로 적고 출력이 긴 편이라 한다. [부분: 검색 요약]
+- [Artificial Analysis 한국어 페이지](https://artificialanalysis.ai/ko/models/k-exaone-2-0-0803)는 지능 지수 31(비교군 평균 이상)로 적고 출력이 긴 편이라 한다. [부분: 검색 요약] (2026-12-23 접속 불가, 사본 없음)
 - [LG 무료 API 후기](https://brunch.co.kr/@ainote/236)는 2.5를 다뤘고 2.0 후기는 아니다. 2.0의 자체 호스팅은 H200 멀티노드가 필요해 개인이 돌려 본 후기가 없다. 한 개발자 글이 이를 지적했다. [부분]
 - Reddit·Hacker News에서 K-EXAONE 2.0 후기 스레드는 찾지 못했다. [확인: 부재]

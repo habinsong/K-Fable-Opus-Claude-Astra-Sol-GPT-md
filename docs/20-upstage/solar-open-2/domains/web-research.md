@@ -13,7 +13,7 @@ Solar Open 2의 웹 리서치 작업을 직접 측정한 자료는 찾지 못했
 - MMLU-Pro 86.2, GPQA-Diamond 86.3, HLE 28.8, AIME2026 95.7, KMMLU-Pro 78.4, CLIcK 90.7, KorMedMCQA 93.0.
 
 **웹 리서치 작업에서 따로 확인할 것**
-- 검색 도구의 인용 정확도, 출처 날조 빈도, 긴 조사에서의 일관성를 같은 과제로 비교 모델과 직접 대조한다. [추정]
+- 검색 도구의 인용 정확도, 출처 날조 빈도, 긴 조사에서의 일관성을 같은 과제로 비교 모델과 직접 대조한다. [권고]
 
 ## 4. 근거와 한계
 - [Hugging Face Solar-Open2-250B](https://huggingface.co/upstage/Solar-Open2-250B)

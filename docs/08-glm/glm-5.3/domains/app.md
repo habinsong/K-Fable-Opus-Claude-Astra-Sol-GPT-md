@@ -30,7 +30,7 @@
 ## 4. 근거와 한계
 - 접근 방식·가격: [Morph: GLM-5.3 대 Claude](https://www.morphllm.com/glm-5-3-vs-claude), [EvoLink: GLM-5.3 릴리즈](https://evolink.ai/blog/glm-5-3-release) (스니펫만) [부분]
 - 라이선스: [The New Stack: Z.ai GLM 가중치 라이선스](https://thenewstack.io/zai-glm-weights-license/) (스니펫만) [부분]
-- SWE Multilingual 상태: [BenchLM: GLM-5 대 GLM-5.3](https://benchlm.ai/md/compare/glm-5-vs-glm-5-3.md) [부분: 집계 사이트]
+- SWE Multilingual 상태: [BenchLM: GLM-5 대 GLM-5.3](https://web.archive.org/web/20260815175918/https://benchlm.ai/md/compare/glm-5-vs-glm-5-3.md) [부분: 집계 사이트]
 - 추가 확인(2026-11-19 웹 검색): [Artificial Analysis: glm-5-3 모델 페이지](https://artificialanalysis.ai/models/glm-5-3)
 - 추가 확인(2026-11-19 해외 커뮤니티·포럼): [Cloudflare: GLM-5.3 Workers AI 요청 간 KV 캐시 노출(제목만 확인)](https://blog.cloudflare.com/kv-cache-exposure-remediation/)
 - 추가 확인(2026-11-19 해외 커뮤니티·포럼): [Hacker News: GLM 5.3 Flash 한 달 사용기 스레드](https://news.ycombinator.com/item?id=49934620)

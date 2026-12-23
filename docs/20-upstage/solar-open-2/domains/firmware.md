@@ -13,7 +13,7 @@ Solar Open 2의 펌웨어 작업을 직접 측정한 자료는 찾지 못했다.
 - MMLU-Pro 86.2, GPQA-Diamond 86.3, HLE 28.8, AIME2026 95.7, KMMLU-Pro 78.4, CLIcK 90.7, KorMedMCQA 93.0.
 
 **펌웨어 작업에서 따로 확인할 것**
-- 레지스터·타이밍 수치의 환각 빈도, 장치 쓰기 전 승인 규칙 준수, 크로스 컴파일 도구 호출를 같은 과제로 비교 모델과 직접 대조한다. [추정]
+- 레지스터·타이밍 수치의 환각 빈도, 장치 쓰기 전 승인 규칙 준수, 크로스 컴파일 도구 호출을 같은 과제로 비교 모델과 직접 대조한다. [권고]
 
 ## 4. 근거와 한계
 - [Hugging Face Solar-Open2-250B](https://huggingface.co/upstage/Solar-Open2-250B)

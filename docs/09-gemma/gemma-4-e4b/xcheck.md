@@ -35,5 +35,5 @@
 - [techwyse](https://www.techwyse.com/news/ai-search/google-deepmind-gemma-4-open-models-apache-2-0-release)
 - [aimlapi](https://aimlapi.com/blog/gemma-4---google-deepminds-most-powerful-open-weight-ai-model-family)
 - [jacar.es](https://jacar.es/en/gemma-4-locally-with-ollama/)
-- [oracore](https://oracore.dev/news/gemma-4-256k-context-open-models-en)
+- [oracore](https://oracore.dev/news/gemma-4-256k-context-open-models-en) (2026-12-23 접속 불가, 사본 없음)
 - [cheatsheets.zip](https://cheatsheets.zip/gemma4)

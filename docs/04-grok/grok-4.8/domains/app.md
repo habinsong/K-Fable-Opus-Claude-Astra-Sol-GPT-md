@@ -23,5 +23,5 @@
 
 ## 4. 근거와 한계
 - 이 문서는 Grok 4.8의 성능을 주장하지 않는다. 근거는 `04-grok/grok-4.7/app.md`와 [`sources.md`](../sources.md)의 출처에 있다.
-- 규모 서술(머스크 발언의 2차 전달): [Tech Insider: Grok 4.8](https://tech-insider.org/elon-musk-grok-4-8-3-trillion-parameter-2026/) (스니펫만) [부분: 2차, 수치 충돌]
+- 규모 서술(머스크 발언의 2차 전달): [Tech Insider: Grok 4.8](https://tech-insider.org/elon-musk-grok-4-8-3-trillion-parameter-2026/) (스니펫만) [부분: 2차, 수치 충돌] (2026-12-23 접속 불가, 사본 없음)
 - 한계: 공식 발표 전이라 모든 모델별 항목이 [미확인]이다. 출시 후 갱신한다.

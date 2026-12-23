@@ -25,7 +25,7 @@
 - **코드를 읽고 설명·추적하는 일에 쓴다.** 코드 설명 항목이 최고 수준이고 저장소 변경은 중간이다. 변경은 테스트로 확인한다. [부분: 2차 글이 옮긴 코딩 에이전트 지수]
 
 ## 4. 근거와 한계
-- 터미널 지표·Meta 표와 독립 값 불일치: [Braindetox: 평가 조건](https://braindetox.kr/en/posts/meta_muse_wonder_agent_models_release_2026.html), [MindStudio: Wonder 벤치마크](https://www.mindstudio.ai/blog/muse-wonder-benchmarks-vs-opus-gpt6), [Dev.to: Muse Wonder 벤치마크](https://dev.to/hassann/muse-wonder-benchmarks-1h1n) (스니펫만) [부분, 충돌]
+- 터미널 지표·Meta 표와 독립 값 불일치: [Braindetox: 평가 조건](https://braindetox.kr/en/posts/meta_muse_wonder_agent_models_release_2026.html), [MindStudio: Wonder 벤치마크](https://www.mindstudio.ai/blog/muse-wonder-benchmarks-vs-opus-gpt6), [Dev.to: Muse Wonder 벤치마크](https://dev.to/hassann/muse-wonder-benchmarks-1h1n) (스니펫만) [부분, 충돌] (2026-12-23 접속 불가, 사본 없음)
 - Muse Code 평가(Spark 1.2 기반): [Artificial Analysis: Claude Code 대 Muse Code](https://artificialanalysis.ai/agents/coding-agents/comparisons/claude-code-vs-muse-code), [The New Stack: Muse와 Claude Code](https://thenewstack.io/meta-muse-claude-code/), [Composio: Muse Code 대 Claude Code](https://composio.dev/blog/muse-code-vs-claude-code) (스니펫만) [부분: 개인 후기, 다른 모델]
 - 토큰 소비: [Artificial Analysis: Muse Wonder (Max)](https://artificialanalysis.ai/de/models/muse-wonder) (스니펫만) [부분]
 - 추가 확인(2026-11-19 웹 검색): [Artificial Analysis Coding Agent Index v2.1 표(2차 정리)](https://freakyjolly.com/coding-agent-index-v2-1-explained/)

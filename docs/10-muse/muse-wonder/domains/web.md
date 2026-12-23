@@ -19,7 +19,7 @@
 - **코드를 읽고 설명·추적하는 일에 쓴다.** 코드 설명 항목이 최고 수준이고 저장소 변경은 중간이다. 변경은 테스트로 확인한다. [부분: 2차 글이 옮긴 코딩 에이전트 지수]
 
 ## 4. 근거와 한계
-- 집계 코딩 점수: [BenchLM: Claude Haiku 5.5 대 Muse Wonder](https://benchlm.ai/compare/claude-haiku-5-5-vs-muse-wonder) [부분: 집계 사이트]
+- 집계 코딩 점수: [BenchLM: Claude Haiku 5.5 대 Muse Wonder](https://benchlm.ai/compare/claude-haiku-5-5-vs-muse-wonder) [부분: 집계 사이트] (2026-12-23 접속 불가, 사본 없음)
 - Muse Code(Spark 1.2 기반) 평가: [Artificial Analysis: Claude Code 대 Muse Code](https://artificialanalysis.ai/agents/coding-agents/comparisons/claude-code-vs-muse-code), [The New Stack: Muse와 Claude Code](https://thenewstack.io/meta-muse-claude-code/), [Composio: Muse Code 대 Claude Code](https://composio.dev/blog/muse-code-vs-claude-code) (스니펫만) [부분: 개인 후기, 다른 모델]
 - 토큰 소비·벤치마크 점수: [Artificial Analysis: Muse Wonder (Max)](https://artificialanalysis.ai/de/models/muse-wonder) (스니펫만) [부분]
 - 추가 확인(2026-11-19 웹 검색): [Artificial Analysis Coding Agent Index v2.1 표(2차 정리)](https://freakyjolly.com/coding-agent-index-v2-1-explained/)

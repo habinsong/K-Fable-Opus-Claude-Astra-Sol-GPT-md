@@ -13,7 +13,7 @@ Nemotron 3.5 Bolt 74B-A9B 24GB의 웹 리서치 작업을 직접 측정한 자�
 - 지식 점수 없음. 부모 모델 Nemotron 3.5 Super VL(120B/12B)의 GPQA-Diamond 89.52가 참고값이다.
 
 **웹 리서치 작업에서 따로 확인할 것**
-- 검색 도구의 인용 정확도, 출처 날조 빈도, 긴 조사에서의 일관성를 같은 과제로 비교 모델과 직접 대조한다. [추정]
+- 검색 도구의 인용 정확도, 출처 날조 빈도, 긴 조사에서의 일관성을 같은 과제로 비교 모델과 직접 대조한다. [권고]
 
 ## 4. 근거와 한계
 - [NVIDIA Research Bolt](https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Bolt-24GB/)

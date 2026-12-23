@@ -15,7 +15,8 @@ from . import guards
 from .detect import analyze
 from .textutil import mask, protected_spans, sentence_spans
 
-NUMBER = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)*")
+# 한글 뒤에 붙은 숫자('총5개')도 센다. 라틴 글자 뒤(v2, x86)는 이름이라 뺀다.
+NUMBER = re.compile(r"(?<![A-Za-z0-9_.])\d+(?:[.,]\d+)*")
 URL = re.compile(r"https?://[^\s<>\"')\]]+")
 FENCE = re.compile(r"^[ \t]*(`{3,}|~{3,})[^\n]*\n.*?(?:^[ \t]*\1[ \t]*$|\Z)", re.S | re.M)
 INLINE = re.compile(r"`[^`\n]+`")
@@ -123,7 +124,7 @@ def verify(original: str, revised: str, *, genre: str = "general", lang: str = "
     na, nb = numbers(original), numbers(revised)
     miss_n = sorted((na - nb).elements())
     add_n = sorted((nb - na).elements())
-    urls_a, urls_b = set(URL.findall(original)), set(URL.findall(revised))
+    urls_a, urls_b = ({u.rstrip(".,;:!?") for u in URL.findall(t)} for t in (original, revised))
     code_missing = [c for c in code_pieces(original) if c not in revised]
     quotes = [next(g for g in m.groups() if g) for m in QUOTE.finditer(original)]
     quotes_missing = [q for q in quotes if q not in revised]

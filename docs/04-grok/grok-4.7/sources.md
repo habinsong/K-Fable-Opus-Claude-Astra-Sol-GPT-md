@@ -12,5 +12,5 @@
 | 독립 평가 점수·토큰 사용량 | [Artificial Analysis: Grok 4.7 (xhigh)](https://artificialanalysis.ai/models/grok-4-7), [Grok 4.7 (high)](https://artificialanalysis.ai/models/grok-4-7-high), [Grok 4.7 (low) 독일어](https://artificialanalysis.ai/de/models/grok-4-7-low) (스니펫만) | [부분] |
 | 코딩 에이전트 지수·Grok Build | [ToolNavs: Grok 4.7 벤치마크](https://toolnavs.com/de/article/2040-grok-47-benchmark-coding-agent-breaks-into-top-four-at-81k-tokens-per-task), [Gradually: Grok Build 변경 이력](https://www.gradually.ai/changelogs/grok-build/), [Grok Build](https://x.ai/build) (스니펫만) | [부분] |
 | 안전·탈옥 서술 | [Hora de Codar: Grok 4.7 거부·탈옥](https://horadecodar.com.br/grok-4-7-jailbreak/), [Penligent 분석](https://www.penligent.ai/hackinglabs/de/?p=6348) (스니펫만) | [부분: 단일 블로그] |
-| 데이터 정책(2차) | [guptadeepak: 데이터 취급·보관](https://guptadeepak.com/ai-models/data-handling/), [DevelopersDigest: xAI 보관](https://www.developersdigest.tech/models/data-retention/xai), [BAA Atlas: Grok](https://baa-atlas.vercel.app/ai/grok) (스니펫만) | [부분, 충돌] |
+| 데이터 정책(2차) | [guptadeepak: 데이터 취급·보관](https://guptadeepak.com/ai-models/data-handling/), [DevelopersDigest: xAI 보관](https://www.developersdigest.tech/models/data-retention/xai), [BAA Atlas: Grok](https://baa-atlas.vercel.app/ai/grok) (스니펫만) | [부분, 충돌] (2026-12-23 접속 불가, 사본 없음) |
 - xAI 공식 문서·모델 카드·약관·DPA 본문을 열지 못했다. 이 표의 어떤 값도 [확인]이 아니다.

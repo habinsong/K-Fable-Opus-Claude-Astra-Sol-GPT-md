@@ -26,5 +26,5 @@
 ## 4. 근거와 한계
 - 라이선스 요약·기능 차이: [Vercel FAQ: Qwen3.8 2.4T A95B](https://vercel.com/ai-gateway/models/qwen3.8-2.4t-a95b/faq), [Let's Data Science: Qwen3.8 A95B 공개 가중치](https://letsdatascience.com/news/alibaba-releases-qwen38-max-open-model-weights-b63514d0), [Runtimewire: Qwen3.8 공개](https://runtimewire.com/article/alibaba-qwen38-24t-open-weights-enterprise-license) (스니펫만) [부분: 2차 요약]
 - 하드웨어: [LLMRun: 하드웨어](https://llmrun.dev/model/qwen-qwen3-8-2-4t-a95b), [Atomic Chat: Qwen3.8 2.4T A95B](https://atomic.chat/models/qwen3-8-2-4t-a95b) (스니펫만, 계산기 추정 포함) [부분, 충돌]
-- API Max와의 관계: [Baseten: Qwen 3.8 Max](https://www.baseten.co/blog/qwen-38-max-alibaba-frontier-reasoning-model/) (스니펫만) [부분]
+- API Max와의 관계: [Baseten: Qwen 3.8 Max](https://www.baseten.co/blog/qwen-38-max-alibaba-frontier-reasoning-model/) (스니펫만) [부분] (2026-12-23 접속 불가, 사본 없음)
 - 한계: 공식 모델 카드·LICENSE 본문을 읽지 못했다. 도입 전에 공식 저장소에서 확인한다.

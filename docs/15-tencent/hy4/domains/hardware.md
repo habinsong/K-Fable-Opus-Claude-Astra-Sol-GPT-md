@@ -14,7 +14,7 @@ Tencent Hy4 전용 하드웨어 작업 측정은 찾지 못했다. [미확인] �
 - 독립: CWE-Bench-AA 75.8%(120과제), Collinear CWE-bench 64.1%(250과제, 7위). [부분]
 
 **하드웨어 작업에서 따로 확인할 것**
-- 데이터시트·회로도 입력의 정확도, HDL 시뮬레이션 루프, 수치·단위 환각 빈도를 같은 과제로 비교 모델과 직접 대조한다. 이 문서의 수치를 하드웨어 작업 성능으로 읽지 않는다. [추정]
+- 데이터시트·회로도 입력의 정확도, HDL 시뮬레이션 루프, 수치·단위 환각 빈도를 같은 과제로 비교 모델과 직접 대조한다. 이 문서의 수치를 하드웨어 작업 성능으로 읽지 않는다. [권고]
 
 ## 4. 근거와 한계
 - [Tencent Hy4 정리(explainx)](https://explainx.ai/blog/tencent-hy4-official-release-770b-vision-computer-use-terminal-bench-44-4-weights-planned-2026)

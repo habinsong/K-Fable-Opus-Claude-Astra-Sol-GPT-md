@@ -26,8 +26,8 @@
 
 ## 4. 근거와 한계
 - 직접 후기: [MindStudio: GLM-5.3 hands-on review](https://www.mindstudio.ai/blog/glm-5-3-hands-on-review) (스니펫만) [부분: 개인 후기]
-- 다른 모델(GLM-5V-Turbo) 페이지: [shiporskip: GLM-5V-Turbo 비교](https://shiporskip.io/compare/glm-5v-turbo-zhipu-ai-multimodal-design-to-code-vision-vs-vercel-v0-3-full-stack-app-generation-database-provisioning) [부분: 마케팅성, 다른 모델]
-- 집계 코딩 점수: [BenchLM: GLM-5 대 GLM-5.3](https://benchlm.ai/md/compare/glm-5-vs-glm-5-3.md) [부분: 집계 사이트]
+- 다른 모델(GLM-5V-Turbo) 페이지: [shiporskip: GLM-5V-Turbo 비교](https://shiporskip.io/compare/glm-5v-turbo-zhipu-ai-multimodal-design-to-code-vision-vs-vercel-v0-3-full-stack-app-generation-database-provisioning) [부분: 마케팅성, 다른 모델] (2026-12-23 접속 불가, 사본 없음)
+- 집계 코딩 점수: [BenchLM: GLM-5 대 GLM-5.3](https://web.archive.org/web/20260815175918/https://benchlm.ai/md/compare/glm-5-vs-glm-5-3.md) [부분: 집계 사이트]
 - 추가 확인(2026-11-19 웹 검색): [Artificial Analysis: glm-5-3 모델 페이지](https://artificialanalysis.ai/models/glm-5-3)
 - 추가 확인(2026-11-19 웹 검색): [Vals AI: Vibe Code Bench 1-100 v1.1 (2026-11-17)](https://www.vals.ai/benchmarks/vcb-1-100-v1-1)
 - 추가 확인(2026-11-19 해외 커뮤니티·포럼): [Cloudflare: GLM-5.3 Workers AI 요청 간 KV 캐시 노출(제목만 확인)](https://blog.cloudflare.com/kv-cache-exposure-remediation/)

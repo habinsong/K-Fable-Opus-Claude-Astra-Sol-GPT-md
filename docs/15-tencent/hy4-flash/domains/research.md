@@ -14,7 +14,7 @@ Tencent Hy4 Flash 전용 연구 작업 측정은 찾지 못했다. [미확인] �
 - 입력 $0.07 / 출력 $0.281. 대량 요약·추출에 맞는 단가이지만 사실 정확성은 별도 검증한다.
 
 **연구 작업에서 따로 확인할 것**
-- 논문 인용의 실재 여부, 통계 수치 처리, 가설과 사실의 구분를 같은 과제로 비교 모델과 직접 대조한다. 이 문서의 수치를 연구 작업 성능으로 읽지 않는다. [추정]
+- 논문 인용의 실재 여부, 통계 수치 처리, 가설과 사실의 구분을 같은 과제로 비교 모델과 직접 대조한다. 이 문서의 수치를 연구 작업 성능으로 읽지 않는다. [권고]
 
 ## 4. 근거와 한계
 - [Tencent 보도자료(newswire)](https://www.newswire.ca/news-releases/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows-804953901.html)

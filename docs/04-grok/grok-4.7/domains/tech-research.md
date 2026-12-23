@@ -29,6 +29,6 @@
 - 출시·가격·컨텍스트: [Let's Data Science: Grok 4.7 출시](https://letsdatascience.com/news/xai-releases-grok-47-with-500k-context-43aa2021), [Price Per Token: Grok 4.7](https://pricepertoken.com/pricing-page/model/xai-grok-4.7), [Another Wrapper: Grok 4.7 가격](https://anotherwrapper.com/llm-pricing/grok-4.7) (스니펫만) [부분, 충돌]
 - 독립 평가 점수·토큰 사용량: [Artificial Analysis: Grok 4.7 (xhigh)](https://artificialanalysis.ai/models/grok-4-7), [Grok 4.7 (high)](https://artificialanalysis.ai/models/grok-4-7-high), [Grok 4.7 (low)](https://artificialanalysis.ai/de/models/grok-4-7-low) (스니펫만) [부분]
 - 도구 요금: [xAI 문서: 가격](https://docs.x.ai/developers/pricing.md) (스니펫만, 이 환경에서 본문이 열리지 않음) [부분]
-- 데이터 정책(2차): [guptadeepak: 데이터 취급·보관](https://guptadeepak.com/ai-models/data-handling/), [BAA Atlas: Grok](https://baa-atlas.vercel.app/ai/grok), [DevelopersDigest: xAI 보관](https://www.developersdigest.tech/models/data-retention/xai) (스니펫만) [부분, 충돌]
+- 데이터 정책(2차): [guptadeepak: 데이터 취급·보관](https://guptadeepak.com/ai-models/data-handling/), [BAA Atlas: Grok](https://baa-atlas.vercel.app/ai/grok), [DevelopersDigest: xAI 보관](https://www.developersdigest.tech/models/data-retention/xai) (스니펫만) [부분, 충돌] (2026-12-23 접속 불가, 사본 없음)
 - 안전 서술·선례: [Hora de Codar: Grok 4.7 거부·탈옥](https://horadecodar.com.br/grok-4-7-jailbreak/), [VentureBeat: Grok 탈옥](https://venturebeat.com/ai/with-little-urging-grok-will-detail-how-to-make-bombs-concoct-drugs-and-much-much-worse) (스니펫만) [부분]
 - 한계: xAI 공식 문서·모델 카드·약관·DPA를 읽지 못했다. 도입 전에 공식 문서에서 확인한다.

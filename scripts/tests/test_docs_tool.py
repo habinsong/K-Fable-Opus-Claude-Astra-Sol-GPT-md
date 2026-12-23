@@ -327,5 +327,43 @@ class FactTableTest(Base):
         self.assertTrue(any("근거 수준 행 없음" in e for e in self.errors()))
 
 
+class IndexStatsLinksTest(Base):
+    def test_index_table_missing_model(self):
+        self.synced()
+        write(self.root / "README.md", "# r\n| 폴더 | 모델 |\n|---|---|\n| `01-gpt` | `other` |\n")
+        errs = []
+        self.tool.check_index(errs)
+        self.assertTrue(any("01-gpt/m1" in e for e in errs))
+
+    def test_index_table_lists_model(self):
+        self.synced()
+        write(self.root / "README.md", "# r\n| `01-gpt` | `m1` |\n")
+        errs = []
+        self.tool.check_index(errs)
+        self.assertEqual(errs, [])
+
+    def test_stats_counts_levels_sources_and_date(self):
+        self.synced()
+        write(self.root / "docs/01-gpt/m1/overview.md",
+              "# o\n> 기준일: 2026-12-23\n- a [확인] [부분] [추정] https://example.com/a\n")
+        row = self.tool.model_stats()[0]
+        self.assertEqual((row["확인"], row["부분"], row["추정"]), (1, 1, 1))
+        self.assertEqual(row["확인 비율"], 0.333)
+        self.assertEqual(row["출처 수"], 2)
+        self.assertEqual(row["기준일"], "2026-12-23")
+
+    def test_url_keeps_balanced_parentheses(self):
+        got = self.tool.URL_RE.findall("[w](https://en.wikipedia.org/wiki/Gemma_(language_model)) 끝")
+        self.assertEqual(got, ["https://en.wikipedia.org/wiki/Gemma_(language_model)"])
+
+    def test_links_reports_only_dead_as_failure(self):
+        self.synced()
+        code, out = self.run_tool(self.tool.links, False, lambda u: ("unknown", "403"))
+        self.assertEqual(code, 0)
+        code, out = self.run_tool(self.tool.links, False, lambda u: ("dead", "404"))
+        self.assertEqual(code, 1)
+        self.assertIn("DEAD 404 https://example.com", out)
+
+
 if __name__ == "__main__":
     unittest.main()

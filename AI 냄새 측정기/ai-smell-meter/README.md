@@ -34,7 +34,7 @@ python3 bin/ai-smell verify 글.md 글.최종.md        # 사실 보존, 변경�
 | 명령 | 주요 기능 |
 |---|---|
 | `analyze` | 점수(0~100), 범주별 검출 항목, 문단별 점수 출력. `--format json`, `--genre academic\|everyday\|literary\|technical` |
-| `polish` | 교정문 출력. `--tier safe\|standard\|strong`, `--out`, `--in-place`(.bak 백업 생성), `--diff`, `--format json` |
+| `polish` | 교정문 출력. `--tier safe\|standard\|strong`, `--out`, `--in-place`(원본을 `.bak`에 백업합니다. 이미 있으면 `.bak1`부터 새로 만들고, 대조 검증이 FAIL이거나 UTF-8이 아닌 파일은 고치지 않습니다), `--diff`, `--format json` |
 | `prompt` | 남은 표현을 고칠 LLM 프롬프트 생성. `--target generic\|claude\|gpt\|gemini`, `--chat ko\|en`(웹 채팅용) |
 | `verify` | 숫자, 주소, 코드, 인용, 영문 고유명사 보존 여부, 변경률, 신규 결함 검증. PASS/WARN/CONFIRM/FAIL |
 | `rules` | 규칙 목록 확인 (등급 및 교정 단계 안내). 전체 명세는 [`docs/rules.md`](docs/rules.md) |

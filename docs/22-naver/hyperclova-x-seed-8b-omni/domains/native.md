@@ -13,7 +13,7 @@ HyperCLOVA X SEED 8B Omni의 네이티브 작업을 직접 측정한 자료는 �
 - 8B 밀집, 다운로드 약 16GB, A100 80GB 4장 또는 3장 약 48GB(서술 모순). OmniServe 필요.
 
 **네이티브 작업에서 따로 확인할 것**
-- 메모리 안전·동시성 버그 진단 정확도, 디버거·새니타이저 출력의 해석를 같은 과제로 비교 모델과 직접 대조한다. [추정]
+- 메모리 안전·동시성 버그 진단 정확도, 디버거·새니타이저 출력의 해석을 같은 과제로 비교 모델과 직접 대조한다. [권고]
 
 ## 4. 근거와 한계
 - [Hugging Face HyperCLOVAX-SEED-Omni-8B](https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Omni-8B)

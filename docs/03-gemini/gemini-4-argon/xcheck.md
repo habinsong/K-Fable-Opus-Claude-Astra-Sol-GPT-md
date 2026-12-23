@@ -32,7 +32,7 @@
 ## 출처
 - [googleapis/python-genai CHANGELOG](https://raw.githubusercontent.com/googleapis/python-genai/main/CHANGELOG.md)
 - [toolhalla](https://toolhalla.ai/blog/gemini-4-argon-api-price-context-2026)
-- [tech-insider](https://tech-insider.org/?p=36556)
+- [tech-insider](https://tech-insider.org/?p=36556) (2026-12-23 접속 불가, 사본 없음)
 - [letsdatascience](https://letsdatascience.com/news/gemini-4-argon-undercuts-claude-on-price-73027210)
 - [codersera](https://codersera.com/blog/gemini-4-argon-complete-guide-2026/)
 - [braindetox](https://braindetox.kr/en/posts/gemini_4_argon_general_availability_2026.html)

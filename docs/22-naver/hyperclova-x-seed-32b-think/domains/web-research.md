@@ -13,7 +13,7 @@ HyperCLOVA X SEED 32B Think의 웹 리서치 작업을 직접 측정한 자료�
 - KoBalt, CLIcK, HAERAE 1.0 평가 대상이나 점수 미확인. 지식 기준 2025-05.
 
 **웹 리서치 작업에서 따로 확인할 것**
-- 검색 도구의 인용 정확도, 출처 날조 빈도, 긴 조사에서의 일관성를 같은 과제로 비교 모델과 직접 대조한다. [추정]
+- 검색 도구의 인용 정확도, 출처 날조 빈도, 긴 조사에서의 일관성을 같은 과제로 비교 모델과 직접 대조한다. [권고]
 
 ## 4. 근거와 한계
 - [Hugging Face HyperCLOVAX-SEED-Think-32B](https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-32B)

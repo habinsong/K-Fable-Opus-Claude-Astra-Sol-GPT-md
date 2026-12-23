@@ -235,36 +235,48 @@ git switch -c 내-작업-브랜치
 
 ## 지원 계열과 모델
 
-계열 폴더 이름 앞의 번호는 인지도 순입니다. 1~4번(GPT, Claude, Gemini, Grok)을 먼저 두고 5번부터는 DeepSeek, Qwen, Kimi, GLM, Gemma, Muse, MiniMax 순이고, 그 뒤 12번 이후는 나중에 추가한 계열을 추가한 순서로 이어 붙였습니다(Mistral, Microsoft, NVIDIA, Tencent, Baidu, Thinking Machines, 국내 LG·SK텔레콤·Upstage·Motif·Naver·Kakao·KT·Krafton, Xiaomi). 폴더가 목록에서 같은 순서로 정렬되도록 한 자리 수도 `01`처럼 0을 붙였습니다.
+계열 폴더 이름 앞의 번호는 인지도 순입니다. 1~4번(GPT, Claude, Gemini, Grok)을 먼저 두고 5번부터는 DeepSeek, Qwen, Kimi, GLM, Gemma, Muse, MiniMax 순이고, 그 뒤 12번 이후는 나중에 추가한 계열을 추가한 순서로 이어 붙였습니다(Mistral, Microsoft, NVIDIA, Tencent, Baidu, Thinking Machines, 국내 LG·SK텔레콤·Upstage·Motif·Naver·Kakao·KT·Krafton, Xiaomi, Amazon, StepFun, Prime Intellect, Meituan, ByteDance, IBM, Cohere, Ant Group, Trillion Labs, NC AI, 코난테크놀로지, 솔트룩스). 폴더가 목록에서 같은 순서로 정렬되도록 한 자리 수도 `01`처럼 0을 붙였습니다.
 
 | 폴더 | 모델 목록 |
 |---|---|
-| `01-gpt` | `gpt-6-astra`, `gpt-6-luna`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6.2-astra`, `gpt-6.2-sol` |
-| `02-claude` | `fable-5.1`, `fable-5.2`, `fable-5.5`(미출시, 이름만 보존), `haiku-4.5`, `haiku-5.5`, `opus-5.5`, `sonnet-5.5` |
-| `03-gemini` | `gemini-3.8-flash`, `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-oxygen`(미출시, 소문), `gemini-4-krypton`(미출시, 소문), `gemini-4-sodium`(미출시, 소문) |
-| `04-grok` | `grok-4.7`, `grok-4.8`(곧 출시), `grok-5`(가까운 미래에 출시) |
-| `05-deepseek` | `v4.1-flash-1017` |
-| `06-qwen` | `qwen3.6-27b`, `qwen3.6-35b-a3b`, `qwen3.7-max`, `qwen3.8-2.4t-a95b`, `qwen3.8-27b`, `qwen3.8-flash-next`, `qwen3.8-max`, `qwen4-27b`(미출시), `qwen4-max` |
-| `07-kimi` | `kimi-k3.1` |
-| `08-glm` | `glm-5.3`, `glm-5.3-flash`, `glm-5.5`(곧 출시) |
+| `01-gpt` | `gpt-6-astra`, `gpt-6-luna`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.3-astra`, `gpt-ada` |
+| `02-claude` | `fable-5.1`, `fable-5.2`, `fable-5.5`(미출시, 이름만 보존), `haiku-4.5`, `haiku-5.5`, `opus-5.5`, `sonnet-5.5`, `opus-5.6`, `sonnet-5.6` |
+| `03-gemini` | `gemini-3.8-flash`, `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-oxygen`(미출시, 소문), `gemini-4-krypton`(미출시, 소문), `gemini-4-sodium`(미출시, 소문), `gemini-helium`, `gemini-4-cobalt`(루머), `gemini-4-gluon`(루머), `gemini-silicon`(루머) |
+| `04-grok` | `grok-4.7`, `grok-4.8`(미출시), `grok-5`(미출시) |
+| `05-deepseek` | `v4.1-flash-1017`, `v4.1-flash-1214` |
+| `06-qwen` | `qwen3.6-27b`, `qwen3.6-35b-a3b`, `qwen3.7-max`, `qwen3.8-2.4t-a95b`, `qwen3.8-27b`, `qwen3.8-flash-next`, `qwen3.8-max`, `qwen4-27b`(미출시), `qwen4-max`, `qwen4-35b-a3b` |
+| `07-kimi` | `kimi-k3.1`, `kimi-k3.2-flash` |
+| `08-glm` | `glm-5.3`, `glm-5.3-flash`, `glm-5.5`(미출시), `glm-5.4` |
 | `09-gemma` | `gemma-4-12b`, `gemma-4-26b-a4b`, `gemma-4-31b`, `gemma-4-e2b`, `gemma-4-e4b` |
-| `10-muse` | `muse-ember`, `muse-glimmer`, `muse-spark`, `muse-wonder` |
-| `11-minimax` | `minimax-m3`, `minimax-m3.1-flash` |
-| `12-mistral` | `mistral-large-4` |
+| `10-muse` | `muse-ember`, `muse-glimmer`, `muse-spark`, `muse-wonder`, `muse-glimmer-1.5`, `muse-ember-1.1` |
+| `11-minimax` | `minimax-m3`, `minimax-m3.1-flash`, `minimax-m4` |
+| `12-mistral` | `mistral-large-4`, `mistral-5-nano`, `mistral-5-flash` |
 | `13-microsoft` | `mai-code-2`, `mai-code-2-flash` |
-| `14-nvidia` | `nemotron-3.5-bolt-74b-a9b`, `nemotron-3.5-super-vl` |
+| `14-nvidia` | `nemotron-3.5-bolt-74b-a9b`, `nemotron-3.5-super-vl`, `nemotron-cascade-3-30b` |
 | `15-tencent` | `hy4`, `hy4-flash` |
 | `16-baidu` | `ernie-5.5-flash-preview` |
-| `17-thinking-machines` | `inkling-2-small` |
+| `17-thinking-machines` | `inkling-2-small`, `inkling-2-mini` |
 | `18-lg` | `exaone-4.5`, `k-exaone-2.0`, `k-exaone-2.5` |
 | `19-sk-telecom` | `a.x-k1`, `a.x-k2` |
-| `20-upstage` | `solar-mini-4`, `solar-open-2`, `solar-pro-4` |
+| `20-upstage` | `solar-mini-4`, `solar-open-2`, `solar-pro-4`, `solar-mini-4.5` |
 | `21-motif` | `motif-3` |
 | `22-naver` | `hyperclova-x-seed-32b-think`, `hyperclova-x-seed-8b-omni` |
-| `23-kakao` | `kanana-2`, `kanana-2.5`(미출시) |
+| `23-kakao` | `kanana-2`, `kanana-2.5`(미출시), `kanana-2-o-1.3b` |
 | `24-kt` | `midm-k-2.5-pro` |
 | `25-krafton` | `raon-1-mini` |
 | `26-xiaomi` | `mimo-v2.6-flash` |
+| `27-amazon` | `ergo` |
+| `28-stepfun` | `step-5` |
+| `29-prime-intellect` | `intellect-4` |
+| `30-meituan` | `longcat-2.5` |
+| `31-bytedance` | `seed-2.2-turbo` |
+| `32-ibm` | `granite-4.2` |
+| `33-cohere` | `command-a-plus` |
+| `34-inclusion-ai` | `ling-3.2-flash`, `ling-3.2-air` |
+| `35-trillion-labs` | `tri-21b-think` |
+| `36-nc-ai` | `vaetki` |
+| `37-konan` | `konan-llm` |
+| `38-saltlux` | `luxia-4.0` |
 
 ---
 
@@ -310,13 +322,19 @@ python3 -I scripts/docs_tool.py check --complete
 
 # 단위 테스트 실행
 python3 -I -m unittest discover -s scripts/tests
+
+# 모델별 근거 수준·출처 수·기준일 집계
+python3 -I scripts/docs_tool.py stats
+
+# docs/의 출처 주소가 살아 있는지 확인 (네트워크 사용)
+python3 -I scripts/docs_tool.py links
 ```
 
 ---
 
 ## 알려진 한계
 
-- 본 조사는 조사 시점의 최신 공개 자료를 기준으로 작성되었습니다. 미출시 모델 9종(Fable 5.5, Gemini 4 Oxygen, Gemini 4 Krypton, Gemini 4 Sodium, GLM-5.5, Grok 4.8, Grok 5, Kanana 2.5, Qwen4-27B)의 상태는 2026-11-22 기준으로 재검토를 거쳤으나 최신 출처는 대체로 직전 배포 시점 기준입니다. 이후 발표된 세부 변경 사항은 반영되지 않았을 수 있습니다.
+- 본 조사는 조사 시점의 최신 공개 자료를 기준으로 작성되었습니다. 미출시 모델 12종(Fable 5.5, Gemini 4 Oxygen, Gemini 4 Krypton, Gemini 4 Sodium, Gemini 4 Cobalt, Gemini 4 Gluon, Gemini Silicon, GLM-5.5, Grok 4.8, Grok 5, Kanana 2.5, Qwen4-27B)의 상태는 2026-12-23에 웹 검색으로 다시 확인했고 12종 모두 출시 발표를 찾지 못했습니다. 이후 발표된 세부 변경 사항은 반영되지 않았을 수 있습니다.
 - 모델별 상세 교차 검증 결과는 `docs/계열/모델/xcheck.md`에 투명하게 기재해 두었습니다. 식별자, 단가, 컨텍스트 크기는 중요한 의사결정 전에 공식 1차 문서를 통해 한 번 더 확인하시는 것이 안전합니다.
 - 모델별 한국어 문체에 대한 대규모 독립 실측 자료는 아직 공개된 바가 적어 정량 규칙의 일부 수치는 프로젝트 저자의 자체 보고에 기초하고 있습니다.
 

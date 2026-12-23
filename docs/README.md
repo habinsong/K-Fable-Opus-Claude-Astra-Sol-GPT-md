@@ -39,32 +39,44 @@ docs/
 
 | 폴더 | 개발사 | 모델 |
 |---|---|---|
-| `01-gpt/` | OpenAI | `gpt-6-astra`, `gpt-6-luna`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6.2-astra`, `gpt-6.2-sol` |
-| `02-claude/` | Anthropic | `fable-5.1`, `fable-5.2`, `fable-5.5`, `haiku-4.5`, `haiku-5.5`, `opus-5.5`, `sonnet-5.5` |
-| `03-gemini/` | Google | `gemini-3.8-flash`, `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-hydrogen`, `gemini-4-krypton`, `gemini-4-neon`, `gemini-4-oxygen`, `gemini-4-sodium` |
+| `01-gpt/` | OpenAI | `gpt-6-astra`, `gpt-6-luna`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.3-astra`, `gpt-ada` |
+| `02-claude/` | Anthropic | `fable-5.1`, `fable-5.2`, `fable-5.5`, `haiku-4.5`, `haiku-5.5`, `opus-5.5`, `sonnet-5.5`, `opus-5.6`, `sonnet-5.6` |
+| `03-gemini/` | Google | `gemini-3.8-flash`, `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-hydrogen`, `gemini-4-krypton`, `gemini-4-neon`, `gemini-4-oxygen`, `gemini-4-sodium`, `gemini-helium`, `gemini-4-cobalt`, `gemini-4-gluon`, `gemini-silicon` |
 | `04-grok/` | xAI | `grok-4.7`, `grok-4.8`, `grok-5` |
-| `05-deepseek/` | DeepSeek | `v4.1-flash-1017` |
-| `06-qwen/` | Alibaba | `qwen3.6-27b`, `qwen3.6-35b-a3b`, `qwen3.7-max`, `qwen3.8-2.4t-a95b`, `qwen3.8-27b`, `qwen3.8-flash-next`, `qwen3.8-max`, `qwen4-27b`, `qwen4-max` |
-| `07-kimi/` | Moonshot | `kimi-k3.1` |
-| `08-glm/` | Z.ai (Zhipu) | `glm-5.3`, `glm-5.3-flash`, `glm-5.5` |
+| `05-deepseek/` | DeepSeek | `v4.1-flash-1017`, `v4.1-flash-1214` |
+| `06-qwen/` | Alibaba | `qwen3.6-27b`, `qwen3.6-35b-a3b`, `qwen3.7-max`, `qwen3.8-2.4t-a95b`, `qwen3.8-27b`, `qwen3.8-flash-next`, `qwen3.8-max`, `qwen4-27b`, `qwen4-max`, `qwen4-35b-a3b` |
+| `07-kimi/` | Moonshot | `kimi-k3.1`, `kimi-k3.2-flash` |
+| `08-glm/` | Z.ai (Zhipu) | `glm-5.3`, `glm-5.3-flash`, `glm-5.5`, `glm-5.4` |
 | `09-gemma/` | Google (로컬) | `gemma-4-12b`, `gemma-4-26b-a4b`, `gemma-4-31b`, `gemma-4-e2b`, `gemma-4-e4b` |
-| `10-muse/` | Meta | `muse-ember`, `muse-glimmer`, `muse-spark`, `muse-wonder` |
-| `11-minimax/` | MiniMax | `minimax-m3`, `minimax-m3.1-flash` |
-| `12-mistral/` | Mistral AI | `mistral-large-4` |
+| `10-muse/` | Meta | `muse-ember`, `muse-glimmer`, `muse-spark`, `muse-wonder`, `muse-glimmer-1.5`, `muse-ember-1.1` |
+| `11-minimax/` | MiniMax | `minimax-m3`, `minimax-m3.1-flash`, `minimax-m4` |
+| `12-mistral/` | Mistral AI | `mistral-large-4`, `mistral-5-nano`, `mistral-5-flash` |
 | `13-microsoft/` | Microsoft AI | `mai-code-2`, `mai-code-2-flash` |
-| `14-nvidia/` | NVIDIA | `nemotron-3.5-bolt-74b-a9b`, `nemotron-3.5-super-vl` |
+| `14-nvidia/` | NVIDIA | `nemotron-3.5-bolt-74b-a9b`, `nemotron-3.5-super-vl`, `nemotron-cascade-3-30b` |
 | `15-tencent/` | Tencent | `hy4`, `hy4-flash` |
 | `16-baidu/` | Baidu | `ernie-5.5-flash-preview` |
-| `17-thinking-machines/` | Thinking Machines Lab | `inkling-2-small` |
+| `17-thinking-machines/` | Thinking Machines Lab | `inkling-2-small`, `inkling-2-mini` |
 | `18-lg/` | LG AI Research | `exaone-4.5`, `k-exaone-2.0`, `k-exaone-2.5` |
 | `19-sk-telecom/` | SK Telecom | `a.x-k1`, `a.x-k2` |
-| `20-upstage/` | Upstage | `solar-mini-4`, `solar-open-2`, `solar-pro-4` |
+| `20-upstage/` | Upstage | `solar-mini-4`, `solar-open-2`, `solar-pro-4`, `solar-mini-4.5` |
 | `21-motif/` | Motif Technologies | `motif-3` |
 | `22-naver/` | Naver Cloud | `hyperclova-x-seed-32b-think`, `hyperclova-x-seed-8b-omni` |
-| `23-kakao/` | Kakao | `kanana-2`, `kanana-2.5` |
+| `23-kakao/` | Kakao | `kanana-2`, `kanana-2.5`, `kanana-2-o-1.3b` |
 | `24-kt/` | KT | `midm-k-2.5-pro` |
 | `25-krafton/` | Krafton | `raon-1-mini` |
 | `26-xiaomi/` | Xiaomi | `mimo-v2.6-flash` |
+| `27-amazon/` | Amazon | `ergo` |
+| `28-stepfun/` | StepFun | `step-5` |
+| `29-prime-intellect/` | Prime Intellect | `intellect-4` |
+| `30-meituan/` | Meituan | `longcat-2.5` |
+| `31-bytedance/` | ByteDance | `seed-2.2-turbo` |
+| `32-ibm/` | IBM | `granite-4.2` |
+| `33-cohere/` | Cohere | `command-a-plus` |
+| `34-inclusion-ai/` | Ant Group (inclusionAI) | `ling-3.2-flash`, `ling-3.2-air` |
+| `35-trillion-labs/` | Trillion Labs | `tri-21b-think` |
+| `36-nc-ai/` | NC AI 컨소시엄 | `vaetki` |
+| `37-konan/` | 코난테크놀로지 | `konan-llm` |
+| `38-saltlux/` | 솔트룩스 | `luxia-4.0` |
 
 ## 근거 수준 표기
 
@@ -72,6 +84,7 @@ docs/
 - `[부분]`은 검색 결과 요약문, 2차 인용 기사, 벤더 자체 주장, 집계 사이트로만 파악한 내용입니다.
 - `[미확인]`은 조사 환경에서 확인하지 못했거나 출처 간 내용이 서로 충돌하는 항목입니다.
 - `[추정]`은 검증된 사실을 바탕으로 논리적으로 이끌어낸 추론입니다.
+- `[권고]`는 사실 주장이 아니라 쓰기 전에 직접 해 볼 일이나 운용 제안입니다.
 
 모델 개발사가 직접 발표한 벤치마크는 객관적 사실로 보지 않고 일방의 주장으로만 다루며, 독립 평가 지표의 버전이 서로 다를 때는 억지로 값을 비교하지 않고 충돌 항목으로 따로 분류했습니다.
 

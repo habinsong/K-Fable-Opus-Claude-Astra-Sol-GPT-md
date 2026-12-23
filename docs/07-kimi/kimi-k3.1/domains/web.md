@@ -26,7 +26,7 @@
 - **제작사 벤치마크 점수를 능력 근거로 읽지 않는다.** 점수가 숨은 테스트 규칙을 외운 결과라고 주장하는 감사 글이 올라왔으나 내용은 검증되지 않았다. [미확인: 제목만 확인]
 
 ## 4. 근거와 한계
-- 강점 영역·입력 방식·고속 변형: [Mixed News: Kimi 3D 모델과 K3.1 Pro](https://mixed-news.com/en/?p=38061), [CometAPI: Kimi K3.1 Pro](https://www.cometapi.com/zh-TW/models/moonshotai/kimi-k3-1-pro/), [Braindetox: Kimi K3.1 Pro 출시](https://braindetox.kr/en/posts/kimi_k3_1_pro_release_2026.html) (스니펫만) [부분]
+- 강점 영역·입력 방식·고속 변형: [Mixed News: Kimi 3D 모델과 K3.1 Pro](https://mixed-news.com/en/?p=38061), [CometAPI: Kimi K3.1 Pro](https://www.cometapi.com/zh-TW/models/moonshotai/kimi-k3-1-pro/), [Braindetox: Kimi K3.1 Pro 출시](https://braindetox.kr/en/posts/kimi_k3_1_pro_release_2026.html) (스니펫만) [부분] (2026-12-23 접속 불가, 사본 없음)
 - 대표 수치의 조건·자리표시 문자열: [OrcaRouter: K3.1 Pro 벤치마크](https://www.orcarouter.ai/blog/kimi-k3-1-pro-benchmark), [BenchmarkList: Kimi K3.1 Pro](https://benchmarklist.com/models/moonshotai-kimi-k3.1-pro/) (스니펫만) [부분: 벤더 주장]
 - 가용성 문제: [Cryptopolitan: 쿼터 초기화](https://www.cryptopolitan.com/moonshot-resets-kimi-k3-1-pro-quotas-after-rate-limit-apology/), [SCMP: Moonshot 사과](https://scmp.com/tech/big-tech/article/3372247/moonshot-apologises-after-kimi-k31-pro-roll-out-stumbles-promotional-scrutiny-widens) (스니펫만) [부분]
 - 추가 확인(2026-11-19 웹 검색): [Artificial Analysis Coding Agent Index v2.1 표(2차 정리)](https://freakyjolly.com/coding-agent-index-v2-1-explained/)

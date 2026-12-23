@@ -58,7 +58,7 @@ RULES = [
       cluster=1),
     R("en.hedging.wordy", "en", "hedging", "C", r"\b" + alt(*WORDY) + r"\b",
       "Wordier than the plain phrase (conciseness only; humans use these more often, so it is not scored).",
-      w=0.0, tier="standard", repl=fx.word_map(WORDY),
+      w=0.0, tier="standard", repl=fx.word_map(WORDY), fix_guard=fx.no_modal_have,
       genre={"academic": 0.6}),
     R("en.vocab.notably-lead", "en", "vocab", "A", r"^[ \t]*notably,[ \t]+",
       "Sentence adverb that comments on itself.", tier="strong", repl="", recap=True),

@@ -19,5 +19,5 @@
 - 시작은 `high`, 반복 작업은 `medium`, 가볍지만 어려운 질문은 `low`도 비교한다.
 
 ## 재확인 (2026-11-19, 웹 검색, 사용자·후기 글)
-- **비용과 토큰 사용이 가장 큰 불만이다.** 한 비교는 작업당 출력이 Fable 5.2 약 27.4만 토큰, Fable 5.1 약 11.8만, Opus 5.5 약 17.3만이라 적었다. 같은 표에서 Fable 5.2 `high`는 Opus 5.5 `max`보다 약간 높은 점수를 더 낮은 비용으로 낸다. Hacker News 사용자 한 명은 코드 리뷰 하나가 5시간 토큰 예산을 30분 만에 썼다고 했다. API 기본은 `high`, Claude 앱·Claude Code 기본은 `medium`이라는 안내가 있어 비교 시 설정을 맞춘다. [부분: 2차 정리·개인 보고] ([oakgen](https://oakgen.ai/blog/claude-fable-5-2-community-reactions), [myclaw](https://myclaw.ai/blog/claude-fable-5-2-review))
+- **비용과 토큰 사용이 가장 큰 불만이다.** 한 비교는 작업당 출력이 Fable 5.2 약 27.4만 토큰, Fable 5.1 약 11.8만, Opus 5.5 약 17.3만이라 적었다. 같은 표에서 Fable 5.2 `high`는 Opus 5.5 `max`보다 약간 높은 점수를 더 낮은 비용으로 낸다. Hacker News 사용자 한 명은 코드 리뷰 하나가 5시간 토큰 예산을 30분 만에 썼다고 했다. API 기본은 `high`, Claude 앱·Claude Code 기본은 `medium`이라는 안내가 있어 비교 시 설정을 맞춘다. [부분: 2차 정리·개인 보고] ([oakgen](https://oakgen.ai/blog/claude-fable-5-2-community-reactions), [myclaw](https://myclaw.ai/blog/claude-fable-5-2-review)) (2026-12-23 접속 불가, 사본 없음)
 - 초기 접근 리뷰는 코딩 능력에 큰 찬사와 함께 "학교 복도 감시자 같다"는 불만을 함께 적었다. 이전 Fable 5 출시 때 Claude Code에서 안전 분류기 오탐으로 Opus 4.8로 조용히 내려가는 문제와 과도한 거부가 보고됐다. 5.2에서 같은 문제가 계속되는지는 확인하지 못했다. [부분: 인접 보고]

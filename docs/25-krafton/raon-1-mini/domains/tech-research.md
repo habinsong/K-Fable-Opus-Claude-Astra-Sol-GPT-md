@@ -13,7 +13,7 @@ Raon-1 mini (preview)의 기술 연구 작업을 직접 측정한 자료는 찾�
 - MMLU-Pro 76.5, GPQA-Diamond 84.3, AIME 2026 93.3, HMMT 84.1, IFBench 84.2, 한국어 대화(사내) 92.9, AA-Omniscience 3.5(비교 중 최고).
 
 **기술 연구 작업에서 따로 확인할 것**
-- 벤치마크 해석, 가격·사양 수치 인용 정확도, 비교 결론의 근거 제시를 같은 과제로 비교 모델과 직접 대조한다. [추정]
+- 벤치마크 해석, 가격·사양 수치 인용 정확도, 비교 결론의 근거 제시를 같은 과제로 비교 모델과 직접 대조한다. [권고]
 
 ## 4. 근거와 한계
 - [Raon-1-mini-preview README](https://github.com/krafton-ai/Raon-1-mini-preview/blob/main/README.md)
