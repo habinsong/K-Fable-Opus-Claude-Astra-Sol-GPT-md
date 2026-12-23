@@ -185,10 +185,9 @@ def en_paradigm_shift(m: "re.Match[str]", ctx: Ctx) -> Optional[str]:
 
 
 def en_unlock(m: "re.Match[str]", ctx: Ctx) -> Optional[str]:
-    """'unlocks the potential' -> 'reaches the potential'. 동사의 형태와 뒤의 낱말은 그대로 둔다."""
-    s = m.group(0)
-    hit = re.match(r"(unlock(?:s|ed|ing)?)(\s.*\bpotential)$", s, re.I)
+    """'unlocks its potential' -> 'uses its potential'. 동사만 바꾸고 뒤의 낱말은 원문대로 둡니다."""
+    hit = re.match(r"(unlock(?:s|ed|ing)?)(\s.*\bpotential)$", m.group(0), re.I)
     if not hit:
-        return None                    # 'unlock value', 'unlock secrets'는 'reach'로 바꿀 수 없다
-    vmap = {"unlock": "reach", "unlocks": "reaches", "unlocked": "reached", "unlocking": "reaching"}
-    return case_like(s, vmap[hit.group(1).lower()]) + hit.group(2)
+        return None                    # 'unlock value', 'unlock secrets'는 뜻을 지킬 말이 없습니다
+    forms = {"unlock": "use", "unlocks": "uses", "unlocked": "used", "unlocking": "using"}
+    return case_like(hit[1], forms[hit[1].lower()]) + hit[2]

@@ -1,10 +1,11 @@
 """문체 습관 항목. 정규식 한 줄로는 못 잡고 비율이나 빈도로 판단하는 것들.
 
 문서 전체에 걸린 항목은 길이 0인 구간(start == end)에 두어 다른 항목을 가리지도 가려지지도 않게 한다.
-근거와 약점은 docs/research.md 8절. 대부분 C등급이고, 비율 신호는 집단 통계라 개인 문체를 오탐할 수 있다.
+근거와 약점은 docs/research.md 8문단. 대부분 C등급이고, 비율 신호는 집단 통계라 개인 문체를 오탐할 수 있다.
 """
 from __future__ import annotations
 
+import bisect
 import re
 import statistics
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -49,6 +50,22 @@ def _mk(rid: str, cat: str, grade: str, start: int, end: int, w: float, genre: s
 
 def _body(masked: str, paras: Sequence[Span]) -> List[Span]:
     return [p for p in paras if not masked[p[0]:p[1]].lstrip().startswith(SKIP + ("- ", "* ", "+ ", "1. ", "2. "))]
+
+
+def _count_in(sents: Sequence[Span], start: int, end: int) -> int:
+    """start 이상 end 미만에서 시작하는 문장 수. 문장은 시작 위치 순이라 문단마다 전부 훑지 않는다."""
+    return bisect.bisect_left(sents, (end,)) - bisect.bisect_left(sents, (start,))
+
+
+def _starting_in(sents: Sequence[Span], paras: Sequence[Span]) -> List[Span]:
+    """paras 가운데 한 문단 안에서 시작하는 문장. 문단은 순서대로이고 겹치지 않는다."""
+    starts = [p[0] for p in paras]
+    out = []
+    for span in sents:
+        i = bisect.bisect_right(starts, span[0]) - 1
+        if i >= 0 and span[0] < paras[i][1]:
+            out.append(span)
+    return out
 
 
 def label_colon(masked: str, genre: str) -> List[Finding]:
@@ -109,7 +126,7 @@ def synonym_cycling(masked: str, sents: Sequence[Span], paras: Sequence[Span], g
     out: List[Finding] = []
     for ps, pe in _body(masked, paras):
         seg = masked[ps:pe]
-        if len([1 for s in sents if ps <= s[0] < pe]) < 4:
+        if _count_in(sents, ps, pe) < 4:
             continue
         ko = bool(re.search(r"[가-힣]", seg))
         for group in (SYN_KO if ko else SYN_EN):
@@ -142,7 +159,7 @@ def word_echo(masked: str, sents: Sequence[Span], paras: Sequence[Span], genre: 
     out: List[Finding] = []
     for ps, pe in _body(masked, paras):
         seg = masked[ps:pe]
-        if len([1 for s in sents if ps <= s[0] < pe]) < 3 or not re.search(r"[가-힣]", seg):
+        if _count_in(sents, ps, pe) < 3 or not re.search(r"[가-힣]", seg):
             continue
         seen: Dict[str, List[int]] = {}
         for m in re.finditer(r"[가-힣]{2,}", seg):
@@ -198,8 +215,8 @@ def self_reference(masked: str, genre: str) -> List[Finding]:
 
 def rhythm_band(masked: str, sents: Sequence[Span], paras: Sequence[Span], genre: str) -> List[Finding]:
     """문장 길이가 한 구간에 몰려 있다. 위키백과(2026)는 최근 출력이 8~20낱말 한도에 붙는다고 적는다."""
-    body = _body(masked, paras)
-    texts = [re.sub(r"\x00+", "X", masked[a:b]) for a, b in sents if any(p[0] <= a < p[1] for p in body)]
+    inside_body = _starting_in(sents, _body(masked, paras))
+    texts = [re.sub(r"\x00+", "X", masked[a:b]) for a, b in inside_body]
     if len(texts) < 10:
         return []
     lang = linkers.detect(" ".join(texts))
@@ -212,7 +229,7 @@ def rhythm_band(masked: str, sents: Sequence[Span], paras: Sequence[Span], genre
     cv = statistics.pstdev(lens) / mean if mean else 1.0
     if inside < 0.9 or cv > 0.3:
         return []
-    first = next(a for a, b in sents if any(p[0] <= a < p[1] for p in body))
+    first = inside_body[0][0]
     return [_mk("any.rhythm.band-lock", "rhythm", "C", first, first, 0.4, genre,
                 f"문장 {len(lens)}개 중 {inside:.0%}가 {lo}~{hi}{'어절' if lang == 'ko' else '낱말'} 구간에 있고 편차가 작다(변동계수 {cv:.2f}).",
                 sugg="쪼개거나 붙여서 길이를 맞추지 않는다. 한 문장으로 끝낼 것은 짧게, 이어질 것은 한 문장으로 합친다.",
@@ -255,17 +272,16 @@ def headings(masked: str, genre: str) -> List[Finding]:
     if len(generic) >= 3:
         out.append(_mk("any.structure.generic-headings", "structure", "C", generic[0][0], generic[0][0], 0.3, genre,
                        f"제목 {len(generic)}개가 내용 없는 정형 이름이다(개요, 요약, 결론 등).",
-                       sugg="제목에 그 절의 내용을 담는다.", text=generic[0][1]))
+                       sugg="제목에 그 문단의 내용을 담는다.", text=generic[0][1]))
     return out
 
 
 def doc_register(masked: str, sents: Sequence[Span], paras: Sequence[Span], genre: str) -> List[Finding]:
     """문서 전체에서 합니다체와 평어가 섞였다(문단 안 혼용은 ko.register.mixed가 찾는다)."""
-    body = _body(masked, paras)
     elig = []
-    for a, b in sents:
+    for a, b in _starting_in(sents, _body(masked, paras)):
         seg = masked[a:b]
-        if not any(p[0] <= a < p[1] for p in body) or re.search(r"[\"“”「」]", seg) or "|" in seg \
+        if re.search(r"[\"“”「」]", seg) or "|" in seg \
                 or len(re.findall(r"[가-힣]", seg)) < 6:
             continue
         k = _register(seg)
@@ -283,6 +299,26 @@ def doc_register(masked: str, sents: Sequence[Span], paras: Sequence[Span], genr
                 f"문서 전체 {len(elig)}문장 중 {n}문장({n / len(elig):.0%})이 다른 말투다(합니다체와 평어).", lang="ko",
                 gmap={"literary": 0.3, "technical": 0.5},
                 sugg="문서 종류에 맞는 말투 하나로 맞춘다. 의도한 섞임이면 그대로 둔다.")]
+
+
+def haeyo_in_document(masked: str, sents: Sequence[Span], paras: Sequence[Span], genre: str) -> List[Finding]:
+    """합니다체 글에 해요체가 섞였거나, 기술·학술 문서를 해요체로 쓴 경우. `polish --register formal`로 맞춥니다."""
+    haeyo, formal = [], 0
+    for a, b in _starting_in(sents, _body(masked, paras)):
+        core = masked[a:b].rstrip(" .!?")
+        if re.search(r"[\"“”「」|]", core):
+            continue
+        if re.search(r"(?:니다|니까)$", core):
+            formal += 1
+        elif not masked[a:b].rstrip().endswith("?") and re.search(r"[가-힣](?<![필중개수주동민강담소세시])요$", core):
+            haeyo.append(a)
+    doc = genre in ("technical", "academic")
+    if not haeyo or genre in ("everyday", "literary") or not (formal >= 2 or (doc and len(haeyo) >= 2)):
+        return []
+    note = (f"합니다체 {formal}문장 사이에 해요체 {len(haeyo)}문장이 섞였다." if formal >= 2
+            else f"문서에 해요체 문장이 {len(haeyo)}개 있다.")
+    return [_mk("ko.register.haeyo", "rhythm", "B", haeyo[0], haeyo[0], 0.4, genre, note, lang="ko",
+                sugg="문서는 합니다체나 한다체 하나로 맞춘다(`polish --register formal`). 대화체로 정한 글이면 그대로 둔다.")]
 
 
 UNDEF_LABEL = re.compile(r"\b(?:[A-Z]{2,4}v\d+|[a-z]{1,4}\d{1,3}(?:-[a-z0-9]+){1,4}|[A-Z][A-Z0-9]*_[A-Z0-9_]{2,}|"
@@ -343,7 +379,7 @@ def predicate_repeat(masked: str, sents: Sequence[Span], genre: str) -> List[Fin
             if same_in:
                 out.append(_mk("ko.rhythm.verb-restate", "rhythm", "C", a, b, 0.35, genre,
                                f"한 문장에서 '{last_root}'를 어미만 바꿔 되풀이한다.", lang="ko", text=seg[:40],
-                               sugg="앞 절은 다른 동사로 바꾸거나 한 번만 쓴다."))
+                               sugg="앞부분은 다른 동사로 바꾸거나 한 번만 쓴다."))
             elif last_root in prev_roots:
                 out.append(_mk("ko.rhythm.verb-restate", "rhythm", "C", a, b, 0.35, genre,
                                f"앞 문장에 나온 '{last_root}'를 어미만 바꿔 다시 쓴다.", lang="ko", text=seg[:40],
@@ -368,5 +404,5 @@ def signals(text: str, masked: str, sents: Sequence[Span], paras: Sequence[Span]
             synonym_cycling(masked, sents, paras, genre) + word_echo(masked, sents, paras, genre) + trace_word(masked, paras, genre) + self_reference(masked, genre) +
             rhythm_band(masked, sents, paras, genre) +
             punct_flat(masked, sents, paras, genre) + headings(masked, genre) +
-            doc_register(masked, sents, paras, genre) + opaque_labels(masked, genre) +
+            doc_register(masked, sents, paras, genre) + haeyo_in_document(masked, sents, paras, genre) + opaque_labels(masked, genre) +
             predicate_repeat(masked, sents, genre))

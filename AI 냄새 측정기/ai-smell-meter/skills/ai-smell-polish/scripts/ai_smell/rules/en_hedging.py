@@ -1,6 +1,6 @@
 """영어: 군더더기와 유보(hedging), 장황한 구절. 장황한 구절의 가중치는 일부러 낮다.
 
-장황함을 고쳤다고 해서 점수가 'AI 쪽'으로 몰리면 안 되므로 가중치를 낮게 둔다(docs/research.md 5절).
+장황함을 고쳤다고 해서 점수가 'AI 쪽'으로 몰리면 안 되므로 가중치를 낮게 둔다(docs/research.md 5문단).
 """
 from __future__ import annotations
 

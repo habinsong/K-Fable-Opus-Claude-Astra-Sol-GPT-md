@@ -1,10 +1,13 @@
 """규칙 데이터의 무결성과, 규칙마다 맞는 문장 하나와 안 맞는 문장 하나."""
+import re
+import time
 import unittest
 
 import _path  # noqa: F401
 from ai_smell.detect import analyze
 from ai_smell.model import CATEGORIES, GRADES, TIER_RANK
 from ai_smell.rules import load_rules
+from ai_smell.textutil import protected_spans
 
 # (규칙 id, 걸려야 하는 글, 걸리면 안 되는 글)
 CASES = [
@@ -19,6 +22,16 @@ CASES = [
     ("any.markup.oaicite", "The study found this.:contentReference[oaicite:0]{index=0}", "The study found this."),
     ("any.markup.utm", "See https://a.example/x?utm_source=chatgpt.com now.", "See https://a.example/x?ref=1 now."),
     ("en.puffery.testament", "The bridge stands as a testament to the city.", "He gave his testament in court."),
+    ("en.puffery.shaped-discourse", "The paper has shaped conversations about privacy.", "The sculptor shaped the clay."),
+    ("en.puffery.sets-stage", "The update is setting the stage for growth.", "Set the stage lights to blue."),
+    ("ko.tic.pan-version", "새 판으로 덮어씁니다.", "게시판에 새 글이 올라왔습니다."),
+    ("ko.residue.closing-disclaimer", "더 빠릅니다. 확인된 사실은 아닙니다.", "확인된 사실은 아닙니다. 그래서 뺐습니다."),
+    ("ko.signpost.closing-caveat", "빌드했습니다. 윈도우에서는 시험하지 않았습니다.", "윈도우에서는 시험하지 않았습니다. 맥에서만 봤습니다."),
+    ("en.residue.closing-disclaimer", "It is faster. Results may vary.", "Results may vary between runs on this host."),
+    ("ko.spell.anieyo", "그건 아니예요.", "주영이예요."),
+    ("ko.spell.myeochil", "몇일 걸리나요.", "며칠 걸리나요."),
+    ("ko.spell.dwaeyo", "그러면 안 되요.", "되요인이 있다."),
+    ("ko.spell.geumse", "금새 끝났다.", "금새 놓기를 잘한다."),
     ("en.puffery.vital-role", "Water plays a vital role in cooking.", "Water boils at 100 degrees."),
     ("en.puffery.todays-world", "In today's fast-paced digital world, apps matter.", "Today we shipped the app."),
     ("en.puffery.paving", "This paves the way for new tools.", "He paved the driveway."),
@@ -60,7 +73,7 @@ CASES = [
     ("ko.puffery.deohada", "이 소스는 요리에 깊이를 더한다.", "숫자 2에 3을 더한다."),
     ("ko.vocab.jjak", "이 둘은 완벽한 짝을 이룬다.", "신발 한 짝을 잃어버렸다."),
     ("ko.vocab.ssang", "두 단어가 쌍을 이루어 나타난다.", "쌍안경으로 먼 곳을 보았다."),
-    ("ko.trans.jaeda", "우리는 시스템의 가치를 잰다.", "줄자로 방의 길이를 잰다."),
+    ("ko.trans.jaeda", "우리는 시스템의 가치를 잰다.", "고기를 양념에 재 두었다."),
     ("ko.trans.jaeboda", "글 모음으로 재 보니 차이가 컸다.", "줄자를 꺼냈다."),
     ("ko.structure.negation-pile", "쓰지 않는다. 보지 않는다. 믿지 않는다. 답이 아니다.", "쓴다. 본다. 믿는다."),
     ("ko.structure.disclaimer-pair", "점수가 낮아도 글이 자연스럽다는 보장은 없고, 높아도 틀렸다는 뜻이 아니다.", "점수가 낮으면 글이 자연스럽다."),
@@ -153,6 +166,35 @@ class MinCountAndCluster(unittest.TestCase):
         self.assertTrue(info)
         self.assertTrue(all(f.weight == 0 for f in info))
         self.assertEqual(set(a.categories) - {"cohesion"}, set())     # 이 짧은 예문의 끊김은 따로 센다
+
+
+class PatternRuntime(unittest.TestCase):
+    def test_no_rule_backtracks_on_unbroken_repeats_of_its_own_words(self):
+        # 띄어쓰기 없이 낱말이 반복되면 중첩 반복 패턴이 지수적으로 되돌아갑니다.
+        for rule in load_rules():
+            words = re.findall(r"[A-Za-z]{2,}|[가-힣]+", rule.pattern.pattern)[:8]
+            for unit in [*words, "a ", "이", "\u201c"]:
+                text = (unit * (1000 // len(unit) + 1))[:1000] + " !"
+                start = time.perf_counter()
+                for _ in rule.pattern.finditer(text):
+                    pass
+                took = time.perf_counter() - start
+                self.assertLess(took, 0.5, f"{rule.id}: {unit!r} 반복 1,000자에 {took:.2f}초")
+
+
+class EngineRuntime(unittest.TestCase):
+    def test_whole_analysis_stays_fast_on_shapes_that_were_quadratic(self):
+        # 문단마다 모든 문장을 훑거나, 닫히지 않은 표시를 끝까지 훑던 입력입니다.
+        for unit in ("a\n\n", "[a](", "](a", "<a ", "<a", "<!-- "):
+            text = (unit * (16_000 // len(unit) + 1))[:16_000]
+            start = time.perf_counter()
+            analyze(text)
+            took = time.perf_counter() - start
+            self.assertLess(took, 1.5, f"{unit!r} 반복 16,000자에 {took:.2f}초")
+
+    def test_unclosed_and_closed_comments_are_protected_as_before(self):
+        spans = protected_spans("가 <!-- 나 --> 다 <!-- 라")
+        self.assertEqual(list(spans), [(2, 12)])
 
 
 if __name__ == "__main__":

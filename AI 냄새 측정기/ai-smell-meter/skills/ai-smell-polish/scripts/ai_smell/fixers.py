@@ -205,6 +205,8 @@ from .fixers_ko import (  # noqa: F401
     bakda,
     deohada,
     jadong,
+    jae_guard,
+    not_mentioned,
     jaeda,
     jeonpa,
     jisu,
@@ -242,14 +244,14 @@ _COP = {"isn't": " is", "aren't": " are", "wasn't": " was", "weren't": " were", 
 
 
 def neg_parallel_fix(m: "re.Match[str]", ctx: Ctx) -> Optional[str]:
-    """'It's not just X, it's Y' -> 'It's Y'. 앞 절을 걷고 뒤 절만 남긴다. 숫자와 고유명사가 있으면 하지 않는다."""
+    """'It's not just X, it's Y' -> 'It's Y'. 앞부분을 걷고 뒷부분만 남긴다. 숫자와 고유명사가 있으면 하지 않는다."""
     s = m.group(0)
     if not no_digits_or_names(m, ctx) or re.search(r"\bnot\s+only\b", s, re.I) and not _PIVOT_CLAUSE.search(s):
         return None
     pc = _PIVOT_CLAUSE.search(s)
     if pc:
         if not _NEG.match(s):
-            return None                    # 주어가 명사면 앞 절을 지울 때 주어가 사라진다
+            return None                    # 주어가 명사면 앞부분을 지울 때 주어가 사라진다
         return case_like(s[:1], pc.group(1))
     if re.search(r"\bbut\s*$", s, re.I):
         n = _NEG.match(s)

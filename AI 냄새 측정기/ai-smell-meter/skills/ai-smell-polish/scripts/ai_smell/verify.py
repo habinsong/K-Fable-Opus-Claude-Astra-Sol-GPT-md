@@ -132,8 +132,12 @@ def verify(original: str, revised: str, *, genre: str = "general", lang: str = "
     before, after = analyze(original, genre=genre, lang=lang), analyze(revised, genre=genre, lang=lang)
     ids_before = {f.rule_id for f in before.findings if f.weight > 0 and not f.shadowed}
     new_signals = sorted({f.rule_id for f in after.findings if f.weight > 0 and not f.shadowed} - ids_before)
-    cut_before = sum(1 for f in before.findings if f.category == "cohesion" and f.weight > 0 and not f.shadowed)
-    cut_after = sum(1 for f in after.findings if f.category == "cohesion" and f.weight > 0 and not f.shadowed)
+    # '-니다' 짧은 문장 신호는 문장을 쪼갠 흔적을 보는 것입니다. 문장 수가 늘지 않았으면 해요체를 합니다체로
+    # 맞춘 것만으로도 늘어나므로 빼고 셉니다.
+    split = after.sentences > before.sentences
+    cut_before, cut_after = (sum(1 for f in a.findings if f.category == "cohesion" and f.weight > 0 and not f.shadowed
+                                 and (split or not f.rule_id.startswith("ko.cohesion.nida")))
+                             for a in (before, after))
     rate = change_rate(original, revised)
     ratio = len(re.sub(r"\s", "", revised)) / max(1, len(re.sub(r"\s", "", original)))
     r = VerifyResult("PASS", round(rate, 3), round(ratio, 3), before.score, after.score,

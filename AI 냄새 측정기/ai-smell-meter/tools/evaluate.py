@@ -3,7 +3,7 @@
 
 입력은 JSONL이다. 한 줄에 {"id", "lang", "label": "human"|"ai", "source", "genre", "text"}.
 출력은 (1) 언어·장르별 점수 분포와 AUROC, (2) 규칙·신호별 '사람 글에서 걸린 비율'과 'AI 글에서 걸린 비율'(Wilson 95% 구간)이다.
-말뭉치는 이 저장소에 없다(KatFish, HC3, M4, 위키백과를 직접 내려받아 합친다. docs/research.md 10절).
+말뭉치는 이 저장소에 없다(KatFish, HC3, M4, 위키백과를 직접 내려받아 합친다. docs/research.md 10문단).
 이 도구는 글을 실행하지 않고 읽어서 통계만 낸다. 표준 라이브러리만 쓴다.
 
   python3 tools/evaluate.py corpus.jsonl [--out result.json] [--min-n 30] [--jobs 4]
@@ -80,7 +80,7 @@ def summarize(results, min_n, group="genre"):
     cats = collections.defaultdict(lambda: {"human": [], "ai": []})
     for r in results:
         if r["lang"] in ("ko", "en"):
-            for c in set(k for x in results[:0] for k in x) | set(r["cats"]) | set(CATS_ALL):
+            for c in set(r["cats"]) | set(CATS_ALL):
                 cats[(r["lang"], c)][r["label"]].append(r["cats"].get(c, 0.0))
     out["categories"] = {}
     for (lang, c), v in sorted(cats.items()):
