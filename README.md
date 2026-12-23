@@ -10,29 +10,24 @@ AI가 혼자만의 헛된 망상에 빠지거나 코드를 함부로 망치지 �
 
 ---
 
-### 2026년 11월 기준 추천과 비추천 LLM (high ~ Xhigh 기준)
+### 2026년 12월 기준 추천과 비추천 LLM (high ~ Xhigh 기준)
 
-- **S 티어** : `claude sonnet 5.5`
-  - 저렴해진 Opus 입니다. Opus 에 비해 찐빠를 내도 어느정도 참고 쓸만합니다. 가장 무난한 모델입니다.
+- **S 티어** : `Claude Opus 5.6`, `Claude Sonnet 5.6`
 
-- **A 티어** : `claude opus 5.5`, `GPT 6.2 Sol`
-  - Opus 5.5 는 성능은 좋은데, 좀 비싸요. 그래도 좋습니다.
+- **A 티어** : `GPT 6.3 Astra`
+
+- **B 티어** : `Gemini 4 Neon`, `Fable 5.2`, `GPT 6.2 Sol`
   - GPT 6.2 Sol 은 적절한 성능입니다. 6.1Sol 보다 많이 빨라졌습니다.
 
-- **B 티어** : `GPT 6.1 Sol`
-  - 너무 느리고 느려요. 좀 비싸고 멍청할때도 있습니다. 그리고 쓸때없는 검증('닭이 먼저냐 달걀이 먼저냐' 같은 바보같은 검증)을 많이합니다.
-
-- **C 티어** : `GPT 6.2 Astra`, `GPT 6 Astra`, `Fable 5.2`, `Fable 5.1`
-  - 너무 비쌉니다. 성능대비 가격이 비싸고 그돈이면 Opus + Sonnet 조합으로 티키타카 검증하는게 좋습니다. GPT 6.2 Sol 를 멀티(x2) 로 쓰는것도 좋은 대안입니다.
-
-- **D 티어** : `GPT 6.1 Terra`, `GPT 6 Luna`, `Gemini 4 Carbon`
+- **C 티어** : `Deepseek V4.1 Flash 1214`, `GPT 6.1 Terra`, `GPT 6 Luna`, `Gemini 4 Carbon`, `Gemini Helium`
   - 여기서부터 돈주고 쓰기 싫은 모델입니다. 저렴하던 비싸던 개구립니다.
 
-- **F 티어** : `Gemini 4 Argon`, `Deepseek V4.1 flash 1017` 및 Deepseek 전체 모델, muse 전체 모델, Qwen 전체 모델, Grok 전체 모델, GLM 전체 모델, MiniMax 전체 모델, Kimi 전체 모델
-  - 머리는 나쁜데, 똑똑한 모델을 나름 베끼려고 노력을 많이 했습니다. 증류를 많이 했지만, 무식해서 써먹지를 못합니다. 벤치마크도 치팅을 하더라구요.
+- **D 티어** : `Grok 4.7`
 
-- **폐기물 (AI SLOP)** : `Gemini 4 Hydrogen`, `Gemini 3.8/3.7/3.6 flash`, `3.1 Pro` 등 이하 구글 제미나이 전 모델
-  - 구글은 AI(LLM) 사업을 접길 바랍니다. 진심으로요. gemini 그리고 pixel 은 도대체 왜 이렇게 개판인건가요? 집안 사정과 문제도 심각한걸로 알고 있는데, 지금이라도 손실을 적게할 수 있는 좋은 시점일겁니다. 이미 늦었지만요.
+- **F 티어** : 국내 LLM 모델 전체
+  - 원래는 폐기물 등급이지만, 국뽕으로 F 티어에 넣어놨습니다.
+
+- **폐기물 (AI SLOP)** : `Kimi K3.1`, `GLM 5.4`, `Hy4` 등 위에 없는 모든 모델
 
 ---
 
